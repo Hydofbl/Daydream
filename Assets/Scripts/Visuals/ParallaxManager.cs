@@ -33,14 +33,10 @@ public class ParallaxManager : MonoBehaviour
         for(int i = 0; i < backgrounds.Length; i++)
         {
             Vector3 parallax = (previousCamPos - camTransform.position) * parallaxScales[i];
-            Vector3 parallaxObjectPosition = backgrounds[i].position;
 
-            float backgroundTargetPosX = parallaxObjectPosition.x + parallax.x;
-            float backgroundTargetPosY = parallaxObjectPosition.y + parallax.y;
-
-            Vector3 backgroundTargetPos = new Vector3(backgroundTargetPosX, backgroundTargetPosY, parallaxObjectPosition.z);
-
-            backgrounds[i].position = Vector3.Lerp(backgrounds[i].position, backgroundTargetPos, smoothing * Time.deltaTime);
+            // Fixed fraction of the camera's move, so the depth looks the same at any frame rate
+            // (the old Lerp by smoothing * deltaTime gave this strength only at 60 FPS)
+            backgrounds[i].position += new Vector3(parallax.x, parallax.y, 0f) * (smoothing / 60f);
         }
 
         previousCamPos = camTransform.position;

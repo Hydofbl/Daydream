@@ -13,8 +13,6 @@ public class InventoryManager : MonoBehaviour
     [SerializeField] private float iconSpacing = 15f;
     [SerializeField] private float panelPadding = 56f;
 
-    public int size;
-
     public Dictionary<CollectibleItemTypes, GameObject> PlayerInventoryDict = new Dictionary<CollectibleItemTypes, GameObject>(); 
 
     private static InventoryManager _instance;
@@ -32,11 +30,6 @@ public class InventoryManager : MonoBehaviour
         }
 
         RefreshPanel();
-    }
-
-    private void Update()
-    {
-        size = PlayerInventoryDict.Count;
     }
 
     public bool Has(CollectibleItemTypes type)

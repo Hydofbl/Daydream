@@ -1,4 +1,3 @@
-using System.Collections;
 using System.Collections.Generic;
 using UnityEngine;
 
@@ -19,14 +18,19 @@ public class InteractionDetector : MonoBehaviour
         InputManager.Instance.OnInteracting += OnInteracting;
 
         _promptRenderer = InteractionKeyObj.GetComponent<SpriteRenderer>();
-        InteractionKeyObj.SetActive(false);
     }
 
-    // Tint the E prompt when the thing in front of the player can't be used yet (e.g. no keycard)
+    // Show the E prompt while something is in range and the player is free to act (no dialog or ending page).
+    // Tint it when the thing in front of the player can't be used yet (e.g. no keycard).
     private void Update()
     {
-        if (_promptRenderer == null || _interactablesInRange.Count == 0) return;
-        _promptRenderer.color = _interactablesInRange[0].CanInteract() ? Color.white : LockedPromptColor;
+        bool show = _interactablesInRange.Count > 0 && InputManager.Instance.IsMovable;
+        InteractionKeyObj.SetActive(show);
+
+        if (show && _promptRenderer != null)
+        {
+            _promptRenderer.color = _interactablesInRange[0].CanInteract() ? Color.white : LockedPromptColor;
+        }
     }
 
     private void OnDestroy()
@@ -39,54 +43,44 @@ public class InteractionDetector : MonoBehaviour
         if(other.TryGetComponent(out IInteractables interactable))
         {
             _interactablesInRange.Add(interactable);
-            InteractionKeyObj.SetActive(true);
         }
 
         if(other.CompareTag("Collectible") && other.TryGetComponent(out CollectibleObject collectible))
         {
             other.tag = "Usable";
-
-            // Collect it and destroy. Additionally, hover the collectibles around the player...
-            // Destroy(other.gameObject);
-
             collectible.Collect();
         }
     }
 
     private void OnTriggerExit2D(Collider2D other)
     {
-        if(other.TryGetComponent(out IInteractables interactable) && _interactablesInRange.Contains(interactable))
+        if(other.TryGetComponent(out IInteractables interactable))
         {
             _interactablesInRange.Remove(interactable);
-            InteractionKeyObj.SetActive(false);
         }
     }
 
     private void OnInteracting()
     {
-        if (_interactablesInRange.Count > 0)
+        // E does nothing while a dialog or an ending page is open
+        if (!InputManager.Instance.IsMovable || _interactablesInRange.Count == 0)
+            return;
+
+        var interactable = _interactablesInRange[0];
+        if(interactable.CanInteract())
         {
-            var interactable = _interactablesInRange[0];
+            interactable.Interact();
+            _rb.linearVelocity = Vector2.zero;
 
-            if(interactable.CanInteract())
+            if (!interactable.CanInteract())
             {
-                InteractionKeyObj.SetActive(false);
-
-                // Must be checked
-                interactable.Interact();
-
-                _rb.linearVelocity = Vector2.zero;
-
-                if (!interactable.CanInteract())
-                {
-                    _interactablesInRange.Remove(interactable);
-                }
+                _interactablesInRange.Remove(interactable);
             }
-            else
-            {
-                // e.g. a door without the needed keycard
-                AudioManager.PlaySfx(LockedSound);
-            }
+        }
+        else
+        {
+            // e.g. a door without the needed keycard
+            AudioManager.PlaySfx(LockedSound);
         }
     }
 }
