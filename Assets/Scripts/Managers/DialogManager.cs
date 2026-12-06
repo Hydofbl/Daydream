@@ -11,6 +11,10 @@ public class DialogManager : MonoBehaviour
     [SerializeField] private TMP_Text npcNameTextField;
     [SerializeField] private TMP_Text DialogTextField;
 
+    [Header("Sounds")]
+    [Tooltip("One of these plays at random for every new line")]
+    [SerializeField] private AudioClip[] lineSounds;
+
     private DialogScriptableObject _dialog;
 
     private bool _dialogActive;
@@ -38,7 +42,18 @@ public class DialogManager : MonoBehaviour
     {
         if (_dialogActive)
         {
-            DialogTextField.text = _dialog.GetNextLine();
+            ShowNextLine();
+        }
+    }
+
+    private void ShowNextLine()
+    {
+        DialogTextField.text = _dialog.GetNextLine();
+
+        // GetNextLine closes the dialog after the last line: no sound then
+        if (_dialogActive && lineSounds.Length > 0)
+        {
+            AudioManager.PlaySfx(lineSounds[Random.Range(0, lineSounds.Length)]);
         }
     }
 
@@ -51,19 +66,23 @@ public class DialogManager : MonoBehaviour
         npcNameTextField.text = _dialog.NPCName;
         ActivateDialogUI();
 
-        DialogTextField.text = _dialog.GetNextLine();
+        ShowNextLine();
     }
 
     public void ActivateDialogUI()
     {
         DialogUI.SetActive(true);
         _dialogActive = true;
+
+        AudioManager.SetMusicDucked(true);
     }
 
     public void DeactivateDialogUI()
     {
         DialogUI.SetActive(false);
         _dialogActive = false;
+
+        AudioManager.SetMusicDucked(false);
 
         InputManager.Instance.IsMovable = true;
     }

@@ -19,4 +19,5 @@ MonoBehaviour:
     When the shiny light and headache disappeared, he realized that something was
     not right, and he was eaten by a weird space dinosaur.\u201D"
   EndingSprite: {fileID: 21300000, guid: 734f2cdf4642a8d4eb351ff4faa20dbe, type: 3}
+  Stinger: {fileID: 8300000, guid: 816f48463f98440781411ecf14a6214c, type: 3}
   isGathered: 0

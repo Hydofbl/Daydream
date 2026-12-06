@@ -14,6 +14,9 @@ public class EndingsScriptableObject : ScriptableObject
 
     public Sprite EndingSprite;
 
+    [Tooltip("Short music phrase played when this ending is reached")]
+    public AudioClip Stinger;
+
     // Saved in PlayerPrefs: a ScriptableObject field is not kept between game runs.
     public bool IsGathered
     {

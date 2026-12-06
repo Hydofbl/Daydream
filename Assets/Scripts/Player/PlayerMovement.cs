@@ -36,6 +36,9 @@ public class PlayerMovement : MonoBehaviour
     [Header("Landing")]
     [Tooltip("Falling faster than this shakes the camera on landing (a normal jump lands at about 15)")]
     public float HardLandingSpeed = 18f;
+    public AudioClip LandSound;
+    [Tooltip("Landing slower than this makes no sound (walking off a small step)")]
+    public float SoftLandingSpeed = 8f;
     private bool _wasGrounded = true;
     private float _fallSpeed;
 
@@ -104,10 +107,16 @@ public class PlayerMovement : MonoBehaviour
         {
             _fallSpeed = Mathf.Min(_fallSpeed, _rb.linearVelocity.y);
         }
-        else if (!_wasGrounded && -_fallSpeed > HardLandingSpeed)
+        else if (!_wasGrounded && -_fallSpeed > SoftLandingSpeed)
         {
-            float strength = Mathf.InverseLerp(HardLandingSpeed, HardLandingSpeed * 2f, -_fallSpeed);
-            CameraShake.Shake(Mathf.Lerp(0.06f, 0.16f, strength), 0.2f);
+            bool hard = -_fallSpeed > HardLandingSpeed;
+            AudioManager.PlaySfx(LandSound, hard ? 1f : 0.6f);
+
+            if (hard)
+            {
+                float strength = Mathf.InverseLerp(HardLandingSpeed, HardLandingSpeed * 2f, -_fallSpeed);
+                CameraShake.Shake(Mathf.Lerp(0.06f, 0.16f, strength), 0.2f);
+            }
         }
 
         if (_collDetect.onGround) _fallSpeed = 0f;

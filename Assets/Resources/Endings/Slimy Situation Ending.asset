@@ -17,4 +17,5 @@ MonoBehaviour:
     \"Which room are we going to now? What different things will happen? New adventures,
     new excitement!\" And then he fell into the disposal room.\u201D"
   EndingSprite: {fileID: 21300000, guid: b4e9aa7d47587d044b54043a9f92255a, type: 3}
+  Stinger: {fileID: 8300000, guid: 816f48463f98440781411ecf14a6214c, type: 3}
   isGathered: 0

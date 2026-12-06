@@ -18,4 +18,5 @@ MonoBehaviour:
     and pressed it. One last tick, and the countdown was stopped. He was the one
     who had rescued this starship; he was the hero!
   EndingSprite: {fileID: 21300000, guid: 7ff302b3928990f4aa4c83e15a949ec3, type: 3}
+  Stinger: {fileID: 8300000, guid: 0a9755068f9641f2a1068f6c7ddfd439, type: 3}
   isGathered: 0

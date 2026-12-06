@@ -706,6 +706,9 @@ MonoBehaviour:
   JumpSound: {fileID: 8300000, guid: f709d451b2bd18944ab6de1aabbd52ee, type: 3}
   StepSound: {fileID: 8300000, guid: 0b2938684959bb545ab2bee8401d530b, type: 3}
   StepInterval: 0.28
+  HardLandingSpeed: 18
+  LandSound: {fileID: 8300000, guid: 3d6644cf27fe4214b253078d8a1dc7d7, type: 3}
+  SoftLandingSpeed: 8
 --- !u!50 &157792777
 Rigidbody2D:
   serializedVersion: 4
@@ -138683,6 +138686,10 @@ MonoBehaviour:
   DialogUI: {fileID: 999128177}
   npcNameTextField: {fileID: 1849277816}
   DialogTextField: {fileID: 713844524}
+  lineSounds:
+  - {fileID: 8300000, guid: 27d25ec63db24e63850e163cc1303989, type: 3}
+  - {fileID: 8300000, guid: 46ab29eb76c54132ad0c8668d4ba9c01, type: 3}
+  - {fileID: 8300000, guid: d346a25b1b5e4434a226f7e7337bef3c, type: 3}
 --- !u!1001 &538910271
 PrefabInstance:
   m_ObjectHideFlags: 0

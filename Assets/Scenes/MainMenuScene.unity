@@ -4230,6 +4230,11 @@ MonoBehaviour:
   m_EditorClassIdentifier: 
   audioSource: {fileID: 809531670}
   effectsSource: {fileID: 916515303}
+  duckedLevel: 0.4
+  fadeSpeed: 3
+  uiClick: {fileID: 8300000, guid: f51bf9f90e8162b43a819d13e2256d16, type: 3}
+  uiMove: {fileID: 8300000, guid: 51dc68e32a1842c3b67ac10d5997da52, type: 3}
+  uiMoveVolume: 0.8
 --- !u!114 &1386566554
 MonoBehaviour:
   m_ObjectHideFlags: 0

@@ -43,6 +43,9 @@ public class EndingManager : MonoBehaviour
         endingImage.sprite = ending.EndingSprite;
 
         ending.IsGathered = true;
+
+        // The ending's short music phrase, after its event sound (door, bomb...) has hit
+        AudioManager.PlayStinger(ending.Stinger);
     }
 
     public void ActivateEnding()
