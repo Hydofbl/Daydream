@@ -149,7 +149,7 @@ PrefabInstance:
       objectReference: {fileID: 0}
     - target: {fileID: 6446929761456823031, guid: 78de2b6762df8f54993a834b668a3794, type: 3}
       propertyPath: m_LocalPosition.y
-      value: -7.7476006
+      value: -7.64046
       objectReference: {fileID: 0}
     - target: {fileID: 6446929761456823031, guid: 78de2b6762df8f54993a834b668a3794, type: 3}
       propertyPath: m_LocalPosition.z
@@ -137987,7 +137987,7 @@ PrefabInstance:
       objectReference: {fileID: 0}
     - target: {fileID: 3683864304062160487, guid: 2d4a45506cc0b57408f22df57acc846e, type: 3}
       propertyPath: m_LocalPosition.y
-      value: 0.28669572
+      value: 0.195029
       objectReference: {fileID: 0}
     - target: {fileID: 3683864304062160487, guid: 2d4a45506cc0b57408f22df57acc846e, type: 3}
       propertyPath: m_LocalPosition.z
@@ -141320,7 +141320,7 @@ PrefabInstance:
       objectReference: {fileID: 0}
     - target: {fileID: 8719521028905883197, guid: baab5e3a6cd90c04b92ec86849e16aaf, type: 3}
       propertyPath: m_LocalPosition.y
-      value: -4.7888403
+      value: -4.6817
       objectReference: {fileID: 0}
     - target: {fileID: 8719521028905883197, guid: baab5e3a6cd90c04b92ec86849e16aaf, type: 3}
       propertyPath: m_LocalPosition.z
@@ -171086,7 +171086,7 @@ PrefabInstance:
       objectReference: {fileID: 0}
     - target: {fileID: 6245248686445462590, guid: 23c9b31e721fa0745b8f70c06d3c9060, type: 3}
       propertyPath: m_LocalPosition.y
-      value: -0.7277219
+      value: -0.620579
       objectReference: {fileID: 0}
     - target: {fileID: 6245248686445462590, guid: 23c9b31e721fa0745b8f70c06d3c9060, type: 3}
       propertyPath: m_LocalPosition.z
@@ -171227,6 +171227,7 @@ GameObject:
   - component: {fileID: 1444767854}
   - component: {fileID: 1444767853}
   - component: {fileID: 1444767857}
+  - component: {fileID: 1444767858}
   m_Layer: 0
   m_Name: Main Camera
   m_TagString: MainCamera
@@ -171951,6 +171952,7 @@ GameObject:
   m_Component:
   - component: {fileID: 1665582904}
   - component: {fileID: 1665582903}
+  - component: {fileID: 1665582905}
   m_Layer: 0
   m_Name: Cinemachine VCam
   m_TagString: Untagged
@@ -173865,7 +173867,7 @@ PrefabInstance:
       objectReference: {fileID: 0}
     - target: {fileID: 1203904038335738019, guid: 5198f323553b3e34abe951edc8754ff6, type: 3}
       propertyPath: m_LocalPosition.y
-      value: 1.9770616
+      value: 1.89373
       objectReference: {fileID: 0}
     - target: {fileID: 1203904038335738019, guid: 5198f323553b3e34abe951edc8754ff6, type: 3}
       propertyPath: m_LocalPosition.z
@@ -174955,7 +174957,7 @@ Transform:
   m_PrefabAsset: {fileID: 0}
   m_GameObject: {fileID: 1347712782}
   m_LocalRotation: {x: 0, y: 0, z: 0, w: 1}
-  m_LocalPosition: {x: -12.5, y: -6.7, z: 0}
+  m_LocalPosition: {x: -12.5, y: -6.825, z: 0}
   m_LocalScale: {x: 1, y: 1, z: 1}
   m_ConstrainProportionsScale: 0
   m_Children: []
@@ -175057,7 +175059,7 @@ BoxCollider2D:
     adaptiveTiling: 0
   m_AutoTiling: 0
   serializedVersion: 2
-  m_Size: {x: 2, y: 1.6}
+  m_Size: {x: 1.6666666, y: 1.3333334}
   m_EdgeRadius: 0
 --- !u!114 &1077777868
 MonoBehaviour:
@@ -175102,7 +175104,7 @@ Transform:
   m_PrefabAsset: {fileID: 0}
   m_GameObject: {fileID: 1881836553}
   m_LocalRotation: {x: 0, y: 0, z: 0, w: 1}
-  m_LocalPosition: {x: 62, y: 7.7, z: 0}
+  m_LocalPosition: {x: 62, y: 8, z: 0}
   m_LocalScale: {x: 1, y: 1, z: 1}
   m_ConstrainProportionsScale: 0
   m_Children: []
@@ -175204,7 +175206,7 @@ BoxCollider2D:
     adaptiveTiling: 0
   m_AutoTiling: 0
   serializedVersion: 2
-  m_Size: {x: 1.9, y: 2.4}
+  m_Size: {x: 2.375, y: 3}
   m_EdgeRadius: 0
 --- !u!114 &1062275869
 MonoBehaviour:
@@ -175651,3 +175653,39 @@ PrefabInstance:
     m_AddedGameObjects: []
     m_AddedComponents: []
   m_SourcePrefab: {fileID: 100100000, guid: fe8be593d8ecf5f46af39b04947d389b, type: 3}
+--- !u!114 &1444767858
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 1444767852}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: c88f5cead0c0b2a4eb05b5900433f8d1, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: 
+  m_ComponentVersion: 1
+  m_AssetsPPU: 32
+  m_RefResolutionX: 640
+  m_RefResolutionY: 360
+  m_CropFrame: 0
+  m_GridSnapping: 0
+  m_FilterMode: 0
+  m_UpscaleRT: 0
+  m_PixelSnapping: 0
+  m_CropFrameX: 0
+  m_CropFrameY: 0
+  m_StretchFill: 0
+--- !u!114 &1665582905
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 1665582902}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 1a8a05de0ac134f4f9d01bef6b9da077, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: 
