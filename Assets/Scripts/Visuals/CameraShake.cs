@@ -6,6 +6,14 @@ using UnityEngine;
 public class CameraShake : CinemachineExtension
 {
     private const float PixelsPerUnit = 32f;
+    private const string EnabledKey = "screenShake";
+
+    // Player setting in the options menu, saved between runs
+    public static bool Enabled
+    {
+        get => PlayerPrefs.GetInt(EnabledKey, 1) == 1;
+        set => PlayerPrefs.SetInt(EnabledKey, value ? 1 : 0);
+    }
 
     private static CameraShake _instance;
 
@@ -17,7 +25,7 @@ public class CameraShake : CinemachineExtension
 
     public static void Shake(float amplitude, float duration)
     {
-        if (_instance == null || amplitude < _instance.CurrentAmplitude) return;
+        if (_instance == null || !Enabled || amplitude < _instance.CurrentAmplitude) return;
 
         _instance._amplitude = amplitude;
         _instance._duration = duration;

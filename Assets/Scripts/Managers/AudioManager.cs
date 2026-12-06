@@ -10,6 +10,10 @@ public class AudioManager : MonoBehaviour
     public static AudioManager instance;
 
     private const string VolumeKey = "masterVolume";
+    private const string MusicVolumeKey = "musicVolume";
+    private const string SfxVolumeKey = "sfxVolume";
+    private const string MusicMutedKey = "musicMuted";
+    private const string SfxMutedKey = "sfxMuted";
 
     [Header("Independent Sources")]
     [SerializeField] private AudioSource audioSource, effectsSource;
@@ -43,7 +47,10 @@ public class AudioManager : MonoBehaviour
         instance = this;
 
         AudioListener.volume = PlayerPrefs.GetFloat(VolumeKey, 0.3f);
-        _musicVolume = audioSource.volume;
+        _musicVolume = PlayerPrefs.GetFloat(MusicVolumeKey, 1f);
+        effectsSource.volume = PlayerPrefs.GetFloat(SfxVolumeKey, 1f);
+        audioSource.mute = PlayerPrefs.GetInt(MusicMutedKey, 0) == 1;
+        effectsSource.mute = PlayerPrefs.GetInt(SfxMutedKey, 0) == 1;
 
         DontDestroyOnLoad(gameObject);
     }
@@ -71,6 +78,24 @@ public class AudioManager : MonoBehaviour
     {
         AudioListener.volume = value;
         PlayerPrefs.SetFloat(VolumeKey, value);
+    }
+
+    public float MusicVolume => _musicVolume;
+    public float SfxVolume => effectsSource.volume;
+    public bool MusicMuted => audioSource.mute;
+    public bool SfxMuted => effectsSource.mute;
+
+    // Update applies it to the music source, on top of ducking and fades
+    public void SetMusicVolume(float value)
+    {
+        _musicVolume = value;
+        PlayerPrefs.SetFloat(MusicVolumeKey, value);
+    }
+
+    public void SetSfxVolume(float value)
+    {
+        effectsSource.volume = value;
+        PlayerPrefs.SetFloat(SfxVolumeKey, value);
     }
 
     //For playing effects just once
@@ -142,12 +167,14 @@ public class AudioManager : MonoBehaviour
     public void ToggleMusic()
     {
         audioSource.mute = !audioSource.mute;
+        PlayerPrefs.SetInt(MusicMutedKey, audioSource.mute ? 1 : 0);
     }
 
     //Mute-Unmute sounds of effects
     public void ToggleEffects()
     {
         effectsSource.mute = !effectsSource.mute;
+        PlayerPrefs.SetInt(SfxMutedKey, effectsSource.mute ? 1 : 0);
     }
 
     #region UI Sounds

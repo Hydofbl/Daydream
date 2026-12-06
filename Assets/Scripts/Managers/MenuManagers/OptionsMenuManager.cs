@@ -1,11 +1,43 @@
 using UnityEngine;
 using UnityEngine.EventSystems;
+using UnityEngine.InputSystem;
 using UnityEngine.UI;
 
 public class OptionsMenuManager : MonoBehaviour
 {
+    // An icon button that shows whether its setting is on or off
+    [System.Serializable]
+    private class ToggleIcon
+    {
+        public Button Button;
+        public Sprite On, OnSelected, Off, OffSelected;
+
+        public void Show(bool isOn)
+        {
+            Button.image.sprite = isOn ? On : Off;
+
+            SpriteState state = Button.spriteState;
+            state.highlightedSprite = state.selectedSprite = isOn ? OnSelected : OffSelected;
+            state.pressedSprite = isOn ? Off : On;
+            Button.spriteState = state;
+
+            // The button only reads its sprite state on its next state change, so update the selected look now
+            bool selected = EventSystem.current != null && EventSystem.current.currentSelectedGameObject == Button.gameObject;
+            Button.image.overrideSprite = selected ? state.selectedSprite : null;
+        }
+    }
+
     [Header("Set Slider")]
     [SerializeField] private Slider _soundSlider;
+    [SerializeField] private Slider _musicSlider;
+    [SerializeField] private Slider _sfxSlider;
+
+    [Header("Toggles")]
+    [SerializeField] private ToggleIcon _musicToggle;
+    [SerializeField] private ToggleIcon _sfxToggle;
+    [SerializeField] private ToggleIcon _fullscreenToggle;
+    [SerializeField] private ToggleIcon _shakeToggle;
+
     [SerializeField] private GameObject _mainMenuUI;
     [SerializeField] private GameObject _optionsUI;
     [Tooltip("Selected again when the options close, for keyboard and gamepad")]
@@ -13,28 +45,62 @@ public class OptionsMenuManager : MonoBehaviour
 
     private void Start()
     {
-        // Show the saved volume, then listen for changes
+        // Show the saved values, then listen for changes
+        AudioManager audio = AudioManager.instance;
         _soundSlider.SetValueWithoutNotify(AudioListener.volume);
-        _soundSlider.onValueChanged.AddListener(val => AudioManager.instance.ChangeMasterVolume(val));
+        _musicSlider.SetValueWithoutNotify(audio.MusicVolume);
+        _sfxSlider.SetValueWithoutNotify(audio.SfxVolume);
+
+        _soundSlider.onValueChanged.AddListener(audio.ChangeMasterVolume);
+        _musicSlider.onValueChanged.AddListener(audio.SetMusicVolume);
+        _sfxSlider.onValueChanged.AddListener(audio.SetSfxVolume);
+    }
+
+    // Every time the options open: the window mode can also change with Alt+Enter
+    private void OnEnable()
+    {
+        if (AudioManager.instance == null) return;
+
+        _musicToggle.Show(!AudioManager.instance.MusicMuted);
+        _sfxToggle.Show(!AudioManager.instance.SfxMuted);
+        _fullscreenToggle.Show(Screen.fullScreen);
+        _shakeToggle.Show(CameraShake.Enabled);
+    }
+
+    // Escape or the gamepad's back button closes the options
+    private void Update()
+    {
+        bool back = (Keyboard.current != null && Keyboard.current.escapeKey.wasPressedThisFrame)
+                    || (Gamepad.current != null && Gamepad.current.buttonEast.wasPressedThisFrame);
+        if (back) CloseOptions();
     }
 
     //Toggle Music
     public void ToggleMusic()
     {
         AudioManager.instance.ToggleMusic();
+        _musicToggle.Show(!AudioManager.instance.MusicMuted);
     }
 
     //Toggle Effect
     public void ToggleEffects()
     {
         AudioManager.instance.ToggleEffects();
+        _sfxToggle.Show(!AudioManager.instance.SfxMuted);
     }
 
-    //Go Fullscreen or Windowed
-    public void ToggleFullscreen(bool isFullscreen)
+    // Screen.fullScreen only changes on the next frame, so keep the new value here
+    public void ToggleFullscreen()
     {
-        Screen.fullScreen = isFullscreen;
-        Debug.Log("Is Fullscreen:" + isFullscreen);
+        bool fullscreen = !Screen.fullScreen;
+        Screen.fullScreen = fullscreen;
+        _fullscreenToggle.Show(fullscreen);
+    }
+
+    public void ToggleScreenShake()
+    {
+        CameraShake.Enabled = !CameraShake.Enabled;
+        _shakeToggle.Show(CameraShake.Enabled);
     }
 
     //Closes Options Menu
