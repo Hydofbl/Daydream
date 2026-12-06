@@ -33,6 +33,12 @@ public class PlayerMovement : MonoBehaviour
     public float StepInterval = 0.28f;
     private float _stepTimer;
 
+    [Header("Landing")]
+    [Tooltip("Falling faster than this shakes the camera on landing (a normal jump lands at about 15)")]
+    public float HardLandingSpeed = 18f;
+    private bool _wasGrounded = true;
+    private float _fallSpeed;
+
     private void Start()
     {
         InputManager.Instance.OnMove += OnMove;
@@ -59,6 +65,8 @@ public class PlayerMovement : MonoBehaviour
         {
             GroundedRemember = GroundedRememberTime;
         }
+
+        UpdateLanding();
 
         if ((GroundedRemember > 0f) && (JumpPressedRemember > 0f))
         {
@@ -87,6 +95,23 @@ public class PlayerMovement : MonoBehaviour
         }
 
         _rb.linearVelocity = new Vector2(_movementDir.x * MovementSpeed, _rb.linearVelocity.y);
+    }
+
+    // Shake the camera a little after a long fall, harder the faster we hit the ground
+    private void UpdateLanding()
+    {
+        if (!_collDetect.onGround)
+        {
+            _fallSpeed = Mathf.Min(_fallSpeed, _rb.linearVelocity.y);
+        }
+        else if (!_wasGrounded && -_fallSpeed > HardLandingSpeed)
+        {
+            float strength = Mathf.InverseLerp(HardLandingSpeed, HardLandingSpeed * 2f, -_fallSpeed);
+            CameraShake.Shake(Mathf.Lerp(0.06f, 0.16f, strength), 0.2f);
+        }
+
+        if (_collDetect.onGround) _fallSpeed = 0f;
+        _wasGrounded = _collDetect.onGround;
     }
 
     #region Movement

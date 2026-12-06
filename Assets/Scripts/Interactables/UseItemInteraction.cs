@@ -44,6 +44,7 @@ public class UseItemInteraction : MonoBehaviour, IInteractables
         InventoryManager.Instance.Consume(NeededItemType);
 
         AudioManager.PlaySfx(UseSound);
+        CameraShake.Shake(0.05f, 0.15f);
 
         // User Trigger
         _animator.SetTrigger("Use");

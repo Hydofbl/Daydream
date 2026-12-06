@@ -139577,6 +139577,7 @@ GameObject:
   m_Component:
   - component: {fileID: 619394802}
   - component: {fileID: 619394801}
+  - component: {fileID: 940000001}
   m_Layer: 0
   m_Name: Global Light 2D
   m_TagString: Untagged
@@ -171954,6 +171955,7 @@ GameObject:
   - component: {fileID: 1665582904}
   - component: {fileID: 1665582903}
   - component: {fileID: 1665582905}
+  - component: {fileID: 940000002}
   m_Layer: 0
   m_Name: Cinemachine VCam
   m_TagString: Untagged
@@ -175826,3 +175828,30 @@ MonoBehaviour:
   m_hasFontAssetChanged: 0
   m_baseMaterial: {fileID: 0}
   m_maskOffset: {x: 0, y: 0, z: 0, w: 0}
+--- !u!114 &940000001
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 619394800}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: bf3b288729fd4dcaae6f7c3d445d3999, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: 
+  AlarmColor: {r: 1, g: 0.68, b: 0.68, a: 1}
+  Period: 2.4
+  Strength: 1
+--- !u!114 &940000002
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 1665582902}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 67c38c79cd3046abad32638b3e0bc607, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: 

@@ -60,6 +60,22 @@ public class InventoryManager : MonoBehaviour
         item.transform.SetParent(InventoryParent.transform, false);
         PlayerInventoryDict.Add(type, item);
         RefreshPanel();
+        StartCoroutine(PopIn(item.transform));
+    }
+
+    // New icons grow past full size and settle back, so a pickup is easy to notice
+    private IEnumerator PopIn(Transform icon)
+    {
+        const float duration = 0.25f;
+        Vector3 baseScale = icon.localScale;
+        for (float t = 0f; t < duration && icon != null; t += Time.unscaledDeltaTime)
+        {
+            float k = t / duration;
+            float scale = k < 0.6f ? Mathf.Lerp(0f, 1.25f, k / 0.6f) : Mathf.Lerp(1.25f, 1f, (k - 0.6f) / 0.4f);
+            icon.localScale = baseScale * scale;
+            yield return null;
+        }
+        if (icon != null) icon.localScale = baseScale;
     }
 
     private void RefreshPanel()
