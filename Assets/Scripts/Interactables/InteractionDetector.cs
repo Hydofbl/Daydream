@@ -64,7 +64,7 @@ public class InteractionDetector : MonoBehaviour
                 // Must be checked
                 interactable.Interact();
 
-                _rb.velocity = Vector2.zero;
+                _rb.linearVelocity = Vector2.zero;
 
                 if (!interactable.CanInteract())
                 {

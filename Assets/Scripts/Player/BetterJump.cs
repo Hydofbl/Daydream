@@ -15,9 +15,9 @@ public class BetterJump : MonoBehaviour
 
     void Update()
     {
-        if(_rb.velocity.y < 0)
+        if(_rb.linearVelocity.y < 0)
         {
-            _rb.velocity += Vector2.up * Physics2D.gravity.y * (fallMultiplier - 1) * Time.deltaTime;
+            _rb.linearVelocity += Vector2.up * Physics2D.gravity.y * (fallMultiplier - 1) * Time.deltaTime;
         }
     }
 }

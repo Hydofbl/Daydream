@@ -34,9 +34,9 @@ public class AnimationManager : MonoBehaviour
         if (_jumping) return Jump;
 
         if (CollisionDetect.Instance.onGround) 
-            return Rb.velocity.x == 0 ? Idle : Walk;
+            return Rb.linearVelocity.x == 0 ? Idle : Walk;
 
-        return Rb.velocity.y > 0 ? Jump : Jump/*Fall*/;
+        return Rb.linearVelocity.y > 0 ? Jump : Jump/*Fall*/;
     }
 
     private static readonly int Idle = Animator.StringToHash("CharacterIdleAnim");

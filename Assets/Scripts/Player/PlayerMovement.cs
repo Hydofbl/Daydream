@@ -59,11 +59,11 @@ public class PlayerMovement : MonoBehaviour
             JumpPressedRemember = 0;
             GroundedRemember = 0;
 
-            _rb.velocity = new Vector2(_rb.velocity.x, 0);
-            _rb.velocity += Vector2.up * JumpForce;
+            _rb.linearVelocity = new Vector2(_rb.linearVelocity.x, 0);
+            _rb.linearVelocity += Vector2.up * JumpForce;
         }
 
-        _rb.velocity = new Vector2(_movementDir.x * MovementSpeed, _rb.velocity.y);
+        _rb.linearVelocity = new Vector2(_movementDir.x * MovementSpeed, _rb.linearVelocity.y);
     }
 
     #region Movement
@@ -93,9 +93,9 @@ public class PlayerMovement : MonoBehaviour
     // Variable Height Jump
     private void OnJumpButtonReleased()
     {
-        if(_rb.velocity.y > 0)
+        if(_rb.linearVelocity.y > 0)
         {
-            _rb.velocity = new Vector2(_rb.velocity.x, _rb.velocity.y * JumpHeightModifier);
+            _rb.linearVelocity = new Vector2(_rb.linearVelocity.x, _rb.linearVelocity.y * JumpHeightModifier);
         }
     }
     #endregion
