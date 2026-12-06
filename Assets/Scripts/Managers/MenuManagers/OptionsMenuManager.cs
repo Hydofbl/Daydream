@@ -93,7 +93,21 @@ public class OptionsMenuManager : MonoBehaviour
     public void ToggleFullscreen()
     {
         bool fullscreen = !Screen.fullScreen;
+#if UNITY_WEBGL
         Screen.fullScreen = fullscreen;
+#else
+        if (fullscreen)
+        {
+            Screen.SetResolution(Display.main.systemWidth, Display.main.systemHeight, FullScreenMode.FullScreenWindow);
+        }
+        else
+        {
+            // The largest whole multiple of the 640x360 pixel art that fits with the title bar and taskbar,
+            // so every art pixel stays the same size (1280x720 on a 1080p screen)
+            int scale = Mathf.Max(1, (Display.main.systemHeight - 120) / 360);
+            Screen.SetResolution(640 * scale, 360 * scale, FullScreenMode.Windowed);
+        }
+#endif
         _fullscreenToggle.Show(fullscreen);
     }
 
