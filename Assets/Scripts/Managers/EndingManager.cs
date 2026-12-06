@@ -32,7 +32,7 @@ public class EndingManager : MonoBehaviour
     {
         if(endingPage.activeSelf)
         {
-            SceneManager.LoadScene(SceneManager.GetActiveScene().buildIndex + 1);
+            SceneFader.Load(SceneManager.GetActiveScene().buildIndex + 1);
         }
     }
 

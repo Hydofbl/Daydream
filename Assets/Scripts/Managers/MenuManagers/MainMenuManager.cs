@@ -12,12 +12,12 @@ public class MainMenuManager : MonoBehaviour
     //Starts New Game
     public void StartNewGame()
     {
-        SceneManager.LoadScene(SceneManager.GetActiveScene().buildIndex + 1);
+        SceneFader.Load(SceneManager.GetActiveScene().buildIndex + 1);
     }
 
     public void GoToEndings()
     {
-        SceneManager.LoadScene("EndingsShowcaseScene");
+        SceneFader.Load("EndingsShowcaseScene");
     }
 
     //Opens Options Menu

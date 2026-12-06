@@ -36,6 +36,14 @@ public class AudioManager : MonoBehaviour
     private float _musicLevel = 1f;
     private float _musicTarget = 1f;
 
+    // Dialog and pause duck separately, so resuming inside a dialog keeps the music down
+    private bool _dialogDucked;
+    private bool _pauseDucked;
+    private float DuckTarget => _dialogDucked || _pauseDucked ? duckedLevel : 1f;
+
+    // A new loop waits here until the old one has faded out
+    private AudioClip _nextClip;
+
     private bool _stingerPlaying;
     private AudioClip _queuedMusic;
 
@@ -84,6 +92,13 @@ public class AudioManager : MonoBehaviour
 
     private void Update()
     {
+        if (_nextClip != null && _musicLevel <= 0f)
+        {
+            StartLoop(_nextClip);
+            _nextClip = null;
+            _musicTarget = DuckTarget;
+        }
+
         _musicLevel = Mathf.MoveTowards(_musicLevel, _musicTarget, fadeSpeed * Time.unscaledDeltaTime);
         audioSource.volume = _musicVolume * _musicLevel;
 
@@ -137,13 +152,19 @@ public class AudioManager : MonoBehaviour
         }
 
         // A new scene always starts with full, unducked music
-        _musicTarget = 1f;
+        _dialogDucked = _pauseDucked = false;
 
         if (audioSource.clip == clip && audioSource.isPlaying)
+        {
+            _nextClip = null;
+            _musicTarget = 1f;
             return;
+        }
 
-        _musicLevel = 1f;
-        StartLoop(clip);
+        // Another loop is playing: fade it out, Update starts this one and fades it in
+        _nextClip = clip;
+        _musicTarget = audioSource.isPlaying ? 0f : 1f;
+        if (!audioSource.isPlaying) _musicLevel = 0f;
     }
 
     private void StartLoop(AudioClip clip)
@@ -158,7 +179,27 @@ public class AudioManager : MonoBehaviour
     {
         if (instance != null)
         {
-            instance._musicTarget = ducked ? instance.duckedLevel : 1f;
+            instance._dialogDucked = ducked;
+            instance.ApplyDuck();
+        }
+    }
+
+    // Lowers the music while the pause menu is open
+    public static void SetMusicPaused(bool paused)
+    {
+        if (instance != null)
+        {
+            instance._pauseDucked = paused;
+            instance.ApplyDuck();
+        }
+    }
+
+    // A loop switch or an ending stinger owns the level until it is done
+    private void ApplyDuck()
+    {
+        if (_nextClip == null && !_stingerPlaying)
+        {
+            _musicTarget = DuckTarget;
         }
     }
 
@@ -177,6 +218,7 @@ public class AudioManager : MonoBehaviour
     {
         _stingerPlaying = true;
         _queuedMusic = null;
+        _nextClip = null;
         _musicTarget = 0f;
         yield return new WaitForSecondsRealtime(delay);
 

@@ -1,6 +1,5 @@
 using UnityEngine;
 using UnityEngine.EventSystems;
-using UnityEngine.SceneManagement;
 
 // Escape pauses the game: time stops, player and dialog input is ignored and the music ducks.
 public class PauseMenu : MonoBehaviour
@@ -51,8 +50,7 @@ public class PauseMenu : MonoBehaviour
 
     public void GoToMainMenu()
     {
-        Time.timeScale = 1f;
-        SceneManager.LoadScene("MainMenuScene");
+        SceneFader.Load("MainMenuScene");
     }
 
     private void SetPaused(bool paused)
@@ -61,10 +59,7 @@ public class PauseMenu : MonoBehaviour
         Time.timeScale = paused ? 0f : 1f;
         InputManager.Instance.IsPaused = paused;
         _pauseUI.SetActive(paused);
-
-        // Stay ducked if the game was paused during a dialog
-        bool dialogOpen = DialogManager.Instance != null && DialogManager.Instance.IsOpen;
-        AudioManager.SetMusicDucked(paused || dialogOpen);
+        AudioManager.SetMusicPaused(paused);
 
         EventSystem.current.SetSelectedGameObject(paused ? _firstSelected : null);
     }
