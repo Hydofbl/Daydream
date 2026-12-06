@@ -214,3 +214,4 @@ MonoBehaviour:
   NeededItemType: 5
   IsUsed: 0
   CollisionCollider: {fileID: 6599000852119302212}
+  UseSound: {fileID: 8300000, guid: 61372956b576525489b3803851fcf3f2, type: 3}

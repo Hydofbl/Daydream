@@ -7,8 +7,12 @@ public class CollectibleObject : MonoBehaviour
 
     public GameObject ItemPrefab;
 
+    public AudioClip CollectSound;
+
     public void Collect()
     {
+        AudioManager.PlaySfx(CollectSound);
+
         GameObject collectedItem = Instantiate(ItemPrefab);
         InventoryManager.Instance.AddInventory(ItemType, collectedItem);
 

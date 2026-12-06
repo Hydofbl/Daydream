@@ -37,10 +37,25 @@ public class AudioManager : MonoBehaviour
         effectsSource.PlayOneShot(clip);
     }
 
-    //For playing music for once
+    // For gameplay code. Safe when there is no AudioManager
+    // (a gameplay scene started directly in the editor) or no clip set.
+    public static void PlaySfx(AudioClip clip)
+    {
+        if (instance != null && clip != null)
+        {
+            instance.effectsSource.PlayOneShot(clip);
+        }
+    }
+
+    // Loops the clip. Does nothing if it is already playing, so scene reloads don't restart it.
     public void PlayMusic(AudioClip clip)
     {
-        audioSource.PlayOneShot(clip);
+        if (audioSource.clip == clip && audioSource.isPlaying)
+            return;
+
+        audioSource.clip = clip;
+        audioSource.loop = true;
+        audioSource.Play();
     }
 
     //Mute-Unmute continuous sounds or musics

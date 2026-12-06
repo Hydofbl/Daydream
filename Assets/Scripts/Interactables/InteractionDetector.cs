@@ -5,6 +5,7 @@ using UnityEngine;
 public class InteractionDetector : MonoBehaviour
 {
     public GameObject InteractionKeyObj;
+    public AudioClip LockedSound;
     private List<IInteractables> _interactablesInRange = new List<IInteractables>();
 
     private Rigidbody2D _rb;
@@ -70,6 +71,11 @@ public class InteractionDetector : MonoBehaviour
                 {
                     _interactablesInRange.Remove(interactable);
                 }
+            }
+            else
+            {
+                // e.g. a door without the needed keycard
+                AudioManager.PlaySfx(LockedSound);
             }
         }
     }

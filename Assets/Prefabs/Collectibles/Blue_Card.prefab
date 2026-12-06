@@ -145,3 +145,4 @@ MonoBehaviour:
   m_EditorClassIdentifier: 
   ItemType: 2
   ItemPrefab: {fileID: 2069674336452951741, guid: 3c4683725edf97340856ad18c62d5b62, type: 3}
+  CollectSound: {fileID: 8300000, guid: f4aaa3e58c11fc34bbba681135c8b580, type: 3}

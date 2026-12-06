@@ -17,6 +17,7 @@ public class UseItemInteraction : MonoBehaviour, IInteractables
     public CollectibleItemTypes NeededItemType;
     public bool IsUsed;
     public BoxCollider2D CollisionCollider;
+    public AudioClip UseSound;
 
     private Animator _animator;
 
@@ -45,6 +46,8 @@ public class UseItemInteraction : MonoBehaviour, IInteractables
             Destroy(InventoryManager.Instance.PlayerInventoryDict[NeededItemType]);
             InventoryManager.Instance.PlayerInventoryDict.Remove(NeededItemType);
         }
+
+        AudioManager.PlaySfx(UseSound);
 
         // User Trigger
         _animator.SetTrigger("Use");

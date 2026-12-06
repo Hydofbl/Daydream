@@ -10,6 +10,9 @@ public class PlayMusicOnStart : MonoBehaviour
     //Makes Music Starts When Game is Launched
     void Start()
     {
-       AudioManager.instance.PlayMusic(_clip);
+        if (AudioManager.instance != null)
+        {
+            AudioManager.instance.PlayMusic(_clip);
+        }
     }
 }

@@ -27,6 +27,12 @@ public class PlayerMovement : MonoBehaviour
     public float GroundedRemember = 0f;
     public float GroundedRememberTime = 0.2f;
 
+    [Header("Sounds")]
+    public AudioClip JumpSound;
+    public AudioClip StepSound;
+    public float StepInterval = 0.28f;
+    private float _stepTimer;
+
     private void Start()
     {
         InputManager.Instance.OnMove += OnMove;
@@ -61,6 +67,23 @@ public class PlayerMovement : MonoBehaviour
 
             _rb.linearVelocity = new Vector2(_rb.linearVelocity.x, 0);
             _rb.linearVelocity += Vector2.up * JumpForce;
+
+            AudioManager.PlaySfx(JumpSound);
+        }
+
+        // Footsteps while walking on the ground
+        if (_collDetect.onGround && _movementDir.x != 0f)
+        {
+            _stepTimer -= Time.deltaTime;
+            if (_stepTimer <= 0f)
+            {
+                AudioManager.PlaySfx(StepSound);
+                _stepTimer = StepInterval;
+            }
+        }
+        else
+        {
+            _stepTimer = 0f;
         }
 
         _rb.linearVelocity = new Vector2(_movementDir.x * MovementSpeed, _rb.linearVelocity.y);
