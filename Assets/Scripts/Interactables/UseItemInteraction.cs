@@ -30,7 +30,7 @@ public class UseItemInteraction : MonoBehaviour, IInteractables
     {
         // Check if it did not used or inventory contains the needed item type
         if (NeededItemType != CollectibleItemTypes.None)
-            return !IsUsed && InventoryManager.Instance.PlayerInventoryDict.ContainsKey(NeededItemType);
+            return !IsUsed && InventoryManager.Instance.Has(NeededItemType);
         else
             return !IsUsed;
     }
@@ -40,12 +40,8 @@ public class UseItemInteraction : MonoBehaviour, IInteractables
         // Interact
         IsUsed = true;
 
-        if(NeededItemType != CollectibleItemTypes.None)
-        {
-            // Remove the item from the inventory
-            Destroy(InventoryManager.Instance.PlayerInventoryDict[NeededItemType]);
-            InventoryManager.Instance.PlayerInventoryDict.Remove(NeededItemType);
-        }
+        // Remove the item from the inventory
+        InventoryManager.Instance.Consume(NeededItemType);
 
         AudioManager.PlaySfx(UseSound);
 

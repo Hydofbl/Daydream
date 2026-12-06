@@ -47,6 +47,8 @@ public class EndingManager : MonoBehaviour
 
     public void ActivateEnding()
     {
+        // Stop the player so they can't walk into another ending behind the page
+        InputManager.Instance.IsMovable = false;
         endingPage.SetActive(true);
     }
 }

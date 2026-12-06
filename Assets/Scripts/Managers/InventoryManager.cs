@@ -30,6 +30,21 @@ public class InventoryManager : MonoBehaviour
         size = PlayerInventoryDict.Count;
     }
 
+    public bool Has(CollectibleItemTypes type)
+    {
+        return PlayerInventoryDict.ContainsKey(type);
+    }
+
+    // Removes the item and its inventory icon. Does nothing if the player doesn't have it.
+    public void Consume(CollectibleItemTypes type)
+    {
+        if (PlayerInventoryDict.TryGetValue(type, out GameObject item))
+        {
+            Destroy(item);
+            PlayerInventoryDict.Remove(type);
+        }
+    }
+
     public void AddInventory(CollectibleItemTypes type, GameObject item)
     {
         item.transform.SetParent(InventoryParent.transform, false);

@@ -9,13 +9,31 @@ public class NPCInteraction : MonoBehaviour, IInteractables
     // public Dialog FinalDialog; -> Could be inside the Dialog class
     [SerializeField] private DialogScriptableObject dialog;
 
+    [Header("Optional ending")]
+    [Tooltip("Interacting starts this ending. If an item is set, only while the player carries it (it is used up); otherwise the dialog plays.")]
+    [SerializeField] private EndingsScriptableObject ending;
+    [SerializeField] private CollectibleItemTypes endingItem;
+    [SerializeField] private AudioClip endingSound;
+
+    private bool EndingReady =>
+        ending != null && (endingItem == CollectibleItemTypes.None || InventoryManager.Instance.Has(endingItem));
+
     public bool CanInteract()
     {
-        return true;
+        return dialog != null || EndingReady;
     }
 
     public void Interact()
     {
+        if (EndingReady)
+        {
+            InventoryManager.Instance.Consume(endingItem);
+            AudioManager.PlaySfx(endingSound);
+            EndingManager.Instance.SetEndingPage(ending);
+            EndingManager.Instance.ActivateEnding();
+            return;
+        }
+
         DialogManager.Instance.StartDialog(dialog);
     }
 }
