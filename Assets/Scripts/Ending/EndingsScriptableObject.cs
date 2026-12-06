@@ -19,6 +19,9 @@ public class EndingsScriptableObject : ScriptableObject
     [Tooltip("Seconds before the stinger, so the ending's own sound (door, alarm...) is heard first")]
     public float StingerDelay = 0.8f;
 
+    [Tooltip("Shown on the showcase card until this ending is found: a nudge, not the answer")]
+    public string Hint;
+
     // Saved in PlayerPrefs: a ScriptableObject field is not kept between game runs.
     public bool IsGathered
     {

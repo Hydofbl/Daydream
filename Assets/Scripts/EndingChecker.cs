@@ -15,6 +15,7 @@ public class EndingChecker : MonoBehaviour
     public TMP_Text CounterText;
     public Color LockedPictureTint = new Color(0.06f, 0.1f, 0.22f, 1f);
     public Color LockedCardTint = new Color(0.55f, 0.6f, 0.75f, 1f);
+    public Color HintColor = new Color(0.62f, 0.7f, 0.85f, 1f);
 
     private void Start()
     {
@@ -38,7 +39,9 @@ public class EndingChecker : MonoBehaviour
                 card.GetComponent<Image>().color = LockedCardTint;
             }
 
-            card.GetChild(2).GetComponent<TMP_Text>().text = isGathered ? ending.EndingName : "???";
+            // An unfound ending shows a dim hint in place of its name
+            string locked = string.IsNullOrEmpty(ending.Hint) ? "???" : $"<color=#{ColorUtility.ToHtmlStringRGB(HintColor)}>{ending.Hint}</color>";
+            card.GetChild(2).GetComponent<TMP_Text>().text = isGathered ? ending.EndingName : locked;
             card.GetChild(3).gameObject.SetActive(isGathered);
         }
 

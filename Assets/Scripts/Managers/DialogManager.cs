@@ -48,7 +48,9 @@ public class DialogManager : MonoBehaviour
 
     private void ShowNextLine()
     {
-        DialogTextField.text = _dialog.GetNextLine();
+        // {INTERACT} in a line names the interact button of the device the player uses
+        bool gamepad = InputManager.Instance != null && InputManager.Instance.UsingGamepad;
+        DialogTextField.text = _dialog.GetNextLine().Replace("{INTERACT}", gamepad ? "X" : "E");
 
         // GetNextLine closes the dialog after the last line: no sound then
         if (_dialogActive && lineSounds.Length > 0)

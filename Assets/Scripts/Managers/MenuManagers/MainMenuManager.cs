@@ -8,6 +8,10 @@ public class MainMenuManager : MonoBehaviour
     [SerializeField] private GameObject _optionsUI;
     [Tooltip("Selected when the options open, for keyboard and gamepad")]
     [SerializeField] private GameObject _optionsFirstSelected;
+    [SerializeField] private GameObject _creditsUI;
+    [SerializeField] private GameObject _creditsFirstSelected;
+    [Tooltip("Selected again when the credits close")]
+    [SerializeField] private GameObject _creditsButton;
 
     //Starts New Game
     public void StartNewGame()
@@ -27,6 +31,21 @@ public class MainMenuManager : MonoBehaviour
         // Hide the menu so keyboard/gamepad navigation stays inside the options
         _mainMenuUI.SetActive(false);
         EventSystem.current.SetSelectedGameObject(_optionsFirstSelected);
+    }
+
+    public void OpenCredits()
+    {
+        _creditsUI.SetActive(true);
+        _mainMenuUI.SetActive(false);
+        EventSystem.current.SetSelectedGameObject(_creditsFirstSelected);
+    }
+
+    // The credits' back button, Escape and the gamepad's back button (CloseOnBack) land here
+    public void CloseCredits()
+    {
+        _mainMenuUI.SetActive(true);
+        _creditsUI.SetActive(false);
+        EventSystem.current.SetSelectedGameObject(_creditsButton);
     }
 
     //Closes Game

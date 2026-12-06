@@ -18,5 +18,5 @@ MonoBehaviour:
   - We can't find our captain. If you find him, please tell him we need orders for
     saving this ship!
   - Or, if you'd rather go back to your warm bed, the warp pad is right behind you.
-  - Also you can open doors with "E" button.
+  - Also you can open doors with the "{INTERACT}" button.
   LineIndex: 0
