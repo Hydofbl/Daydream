@@ -38,7 +38,7 @@ public class EndingManager : MonoBehaviour
 
     public void SetEndingPage(EndingsScriptableObject ending)
     {
-        endingName.text = ending.name;
+        endingName.text = ending.EndingName;
         endingText.text = ending.EndingText;
         endingImage.sprite = ending.EndingSprite;
 

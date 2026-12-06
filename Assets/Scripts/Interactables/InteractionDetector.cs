@@ -6,6 +6,8 @@ public class InteractionDetector : MonoBehaviour
 {
     public GameObject InteractionKeyObj;
     public AudioClip LockedSound;
+    public Color LockedPromptColor = new Color(1f, 0.45f, 0.45f, 0.75f);
+    private SpriteRenderer _promptRenderer;
     private List<IInteractables> _interactablesInRange = new List<IInteractables>();
 
     private Rigidbody2D _rb;
@@ -16,7 +18,15 @@ public class InteractionDetector : MonoBehaviour
 
         InputManager.Instance.OnInteracting += OnInteracting;
 
+        _promptRenderer = InteractionKeyObj.GetComponent<SpriteRenderer>();
         InteractionKeyObj.SetActive(false);
+    }
+
+    // Tint the E prompt when the thing in front of the player can't be used yet (e.g. no keycard)
+    private void Update()
+    {
+        if (_promptRenderer == null || _interactablesInRange.Count == 0) return;
+        _promptRenderer.color = _interactablesInRange[0].CanInteract() ? Color.white : LockedPromptColor;
     }
 
     private void OnDestroy()

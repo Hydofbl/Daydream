@@ -6,6 +6,13 @@ public class InventoryManager : MonoBehaviour
 {
     public GameObject InventoryParent;
 
+    [Header("Panel")]
+    [Tooltip("Frame behind the icons. Hidden while the inventory is empty and sized to the icons.")]
+    [SerializeField] private RectTransform inventoryPanel;
+    [SerializeField] private float iconWidth = 50f;
+    [SerializeField] private float iconSpacing = 15f;
+    [SerializeField] private float panelPadding = 56f;
+
     public int size;
 
     public Dictionary<CollectibleItemTypes, GameObject> PlayerInventoryDict = new Dictionary<CollectibleItemTypes, GameObject>(); 
@@ -23,6 +30,8 @@ public class InventoryManager : MonoBehaviour
         {
             _instance = this;
         }
+
+        RefreshPanel();
     }
 
     private void Update()
@@ -42,6 +51,7 @@ public class InventoryManager : MonoBehaviour
         {
             Destroy(item);
             PlayerInventoryDict.Remove(type);
+            RefreshPanel();
         }
     }
 
@@ -49,5 +59,16 @@ public class InventoryManager : MonoBehaviour
     {
         item.transform.SetParent(InventoryParent.transform, false);
         PlayerInventoryDict.Add(type, item);
+        RefreshPanel();
+    }
+
+    private void RefreshPanel()
+    {
+        if (inventoryPanel == null) return;
+
+        int count = PlayerInventoryDict.Count;
+        inventoryPanel.gameObject.SetActive(count > 0);
+        inventoryPanel.SetSizeWithCurrentAnchors(RectTransform.Axis.Horizontal,
+            panelPadding + count * iconWidth + Mathf.Max(0, count - 1) * iconSpacing);
     }
 }

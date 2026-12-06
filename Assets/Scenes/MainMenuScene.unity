@@ -972,9 +972,9 @@ MonoBehaviour:
     m_ColorMultiplier: 1
     m_FadeDuration: 0.1
   m_SpriteState:
-    m_HighlightedSprite: {fileID: 0}
+    m_HighlightedSprite: {fileID: 21300000, guid: 3e0ce7ee7b75459da42f2233c2e3c120, type: 3}
     m_PressedSprite: {fileID: 21300000, guid: 45fe1973bee2eac47a6fc625e45be66b, type: 3}
-    m_SelectedSprite: {fileID: 0}
+    m_SelectedSprite: {fileID: 21300000, guid: 3e0ce7ee7b75459da42f2233c2e3c120, type: 3}
     m_DisabledSprite: {fileID: 0}
   m_AnimationTriggers:
     m_NormalTrigger: Normal
@@ -1239,9 +1239,9 @@ MonoBehaviour:
     m_ColorMultiplier: 1
     m_FadeDuration: 0.1
   m_SpriteState:
-    m_HighlightedSprite: {fileID: 0}
+    m_HighlightedSprite: {fileID: 21300000, guid: cfc12121cab345fc97d92a614dcbdb0e, type: 3}
     m_PressedSprite: {fileID: 21300000, guid: 7764cfff3567ebc4f9a99b268e5e48f7, type: 3}
-    m_SelectedSprite: {fileID: 0}
+    m_SelectedSprite: {fileID: 21300000, guid: cfc12121cab345fc97d92a614dcbdb0e, type: 3}
     m_DisabledSprite: {fileID: 0}
   m_AnimationTriggers:
     m_NormalTrigger: Normal
@@ -1378,9 +1378,9 @@ MonoBehaviour:
     m_ColorMultiplier: 1
     m_FadeDuration: 0.1
   m_SpriteState:
-    m_HighlightedSprite: {fileID: 0}
+    m_HighlightedSprite: {fileID: 21300000, guid: d217b5b36b6644ac8a8eb5c894651103, type: 3}
     m_PressedSprite: {fileID: 21300000, guid: eea934569f7ab964dbe2229a9769f6b8, type: 3}
-    m_SelectedSprite: {fileID: 0}
+    m_SelectedSprite: {fileID: 21300000, guid: d217b5b36b6644ac8a8eb5c894651103, type: 3}
     m_DisabledSprite: {fileID: 0}
   m_AnimationTriggers:
     m_NormalTrigger: Normal
@@ -1512,9 +1512,9 @@ MonoBehaviour:
     m_ColorMultiplier: 1
     m_FadeDuration: 0.1
   m_SpriteState:
-    m_HighlightedSprite: {fileID: 0}
+    m_HighlightedSprite: {fileID: 21300000, guid: d217b5b36b6644ac8a8eb5c894651103, type: 3}
     m_PressedSprite: {fileID: 21300000, guid: eea934569f7ab964dbe2229a9769f6b8, type: 3}
-    m_SelectedSprite: {fileID: 0}
+    m_SelectedSprite: {fileID: 21300000, guid: d217b5b36b6644ac8a8eb5c894651103, type: 3}
     m_DisabledSprite: {fileID: 0}
   m_AnimationTriggers:
     m_NormalTrigger: Normal
@@ -1964,6 +1964,7 @@ MonoBehaviour:
   m_EditorClassIdentifier: 
   _mainMenuUI: {fileID: 875127312}
   _optionsUI: {fileID: 1368754262}
+  _optionsFirstSelected: {fileID: 1026929629}
 --- !u!1 &916515301
 GameObject:
   m_ObjectHideFlags: 0
@@ -2198,7 +2199,7 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 76c392e42b5098c458856cdf6ecaaaa1, type: 3}
   m_Name: 
   m_EditorClassIdentifier: 
-  m_FirstSelected: {fileID: 0}
+  m_FirstSelected: {fileID: 762121869}
   m_sendNavigationEvents: 1
   m_DragThreshold: 10
 --- !u!4 &947910165
@@ -2628,9 +2629,9 @@ MonoBehaviour:
     m_ColorMultiplier: 1
     m_FadeDuration: 0.1
   m_SpriteState:
-    m_HighlightedSprite: {fileID: 0}
+    m_HighlightedSprite: {fileID: 21300000, guid: d217b5b36b6644ac8a8eb5c894651103, type: 3}
     m_PressedSprite: {fileID: 21300000, guid: eea934569f7ab964dbe2229a9769f6b8, type: 3}
-    m_SelectedSprite: {fileID: 0}
+    m_SelectedSprite: {fileID: 21300000, guid: d217b5b36b6644ac8a8eb5c894651103, type: 3}
     m_DisabledSprite: {fileID: 0}
   m_AnimationTriggers:
     m_NormalTrigger: Normal
@@ -2761,9 +2762,9 @@ MonoBehaviour:
     m_ColorMultiplier: 1
     m_FadeDuration: 0.1
   m_SpriteState:
-    m_HighlightedSprite: {fileID: 0}
+    m_HighlightedSprite: {fileID: 21300000, guid: 75174ab881e54d24b8f97494e6857fc9, type: 3}
     m_PressedSprite: {fileID: 21300000, guid: 2b6aaab97828b1743a0e74c930da6ec9, type: 3}
-    m_SelectedSprite: {fileID: 0}
+    m_SelectedSprite: {fileID: 21300000, guid: 75174ab881e54d24b8f97494e6857fc9, type: 3}
     m_DisabledSprite: {fileID: 0}
   m_AnimationTriggers:
     m_NormalTrigger: Normal
@@ -3744,9 +3745,9 @@ MonoBehaviour:
     m_ColorMultiplier: 1
     m_FadeDuration: 0.1
   m_SpriteState:
-    m_HighlightedSprite: {fileID: 0}
+    m_HighlightedSprite: {fileID: 21300000, guid: d217b5b36b6644ac8a8eb5c894651103, type: 3}
     m_PressedSprite: {fileID: 21300000, guid: eea934569f7ab964dbe2229a9769f6b8, type: 3}
-    m_SelectedSprite: {fileID: 0}
+    m_SelectedSprite: {fileID: 21300000, guid: d217b5b36b6644ac8a8eb5c894651103, type: 3}
     m_DisabledSprite: {fileID: 0}
   m_AnimationTriggers:
     m_NormalTrigger: Normal
@@ -4179,6 +4180,7 @@ MonoBehaviour:
   _soundSlider: {fileID: 136424774}
   _mainMenuUI: {fileID: 875127312}
   _optionsUI: {fileID: 1368754262}
+  _optionsButton: {fileID: 786567110}
 --- !u!1 &1386566551
 GameObject:
   m_ObjectHideFlags: 0
@@ -5201,9 +5203,9 @@ MonoBehaviour:
     m_ColorMultiplier: 1
     m_FadeDuration: 0.1
   m_SpriteState:
-    m_HighlightedSprite: {fileID: 0}
+    m_HighlightedSprite: {fileID: 21300000, guid: ed627f65219e4dc38e834f7588e42a74, type: 3}
     m_PressedSprite: {fileID: 21300000, guid: 29ca850e32ff24549b3d616d17952fb4, type: 3}
-    m_SelectedSprite: {fileID: 0}
+    m_SelectedSprite: {fileID: 21300000, guid: ed627f65219e4dc38e834f7588e42a74, type: 3}
     m_DisabledSprite: {fileID: 0}
   m_AnimationTriggers:
     m_NormalTrigger: Normal

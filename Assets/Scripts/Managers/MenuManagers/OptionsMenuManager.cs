@@ -1,4 +1,5 @@
 using UnityEngine;
+using UnityEngine.EventSystems;
 using UnityEngine.UI;
 
 public class OptionsMenuManager : MonoBehaviour
@@ -7,6 +8,8 @@ public class OptionsMenuManager : MonoBehaviour
     [SerializeField] private Slider _soundSlider;
     [SerializeField] private GameObject _mainMenuUI;
     [SerializeField] private GameObject _optionsUI;
+    [Tooltip("Selected again when the options close, for keyboard and gamepad")]
+    [SerializeField] private GameObject _optionsButton;
 
     private void Start()
     {
@@ -39,5 +42,6 @@ public class OptionsMenuManager : MonoBehaviour
     {
         _mainMenuUI.SetActive(true);
         _optionsUI.SetActive(false);
+        EventSystem.current.SetSelectedGameObject(_optionsButton);
     }
 }
