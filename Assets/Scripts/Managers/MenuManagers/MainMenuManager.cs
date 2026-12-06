@@ -12,6 +12,13 @@ public class MainMenuManager : MonoBehaviour
     [SerializeField] private GameObject _creditsFirstSelected;
     [Tooltip("Selected again when the credits close")]
     [SerializeField] private GameObject _creditsButton;
+    [Tooltip("Hidden in the browser build, where a game cannot close itself")]
+    [SerializeField] private GameObject _exitButton;
+
+    private void Start()
+    {
+        if (Application.platform == RuntimePlatform.WebGLPlayer) _exitButton.SetActive(false);
+    }
 
     //Starts New Game
     public void StartNewGame()

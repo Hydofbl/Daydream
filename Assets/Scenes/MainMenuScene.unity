@@ -1957,6 +1957,7 @@ MonoBehaviour:
   _creditsUI: {fileID: 1743344322}
   _creditsFirstSelected: {fileID: 1244365182}
   _creditsButton: {fileID: 1872842007}
+  _exitButton: {fileID: 1023663908}
 --- !u!1 &916515301
 GameObject:
   m_ObjectHideFlags: 0

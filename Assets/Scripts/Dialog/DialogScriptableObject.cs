@@ -29,9 +29,4 @@ public class DialogScriptableObject : ScriptableObject
         DialogManager.Instance.DeactivateDialogUI();
         return string.Empty;
     }
-
-    public string GetNPCName()
-    {
-        return NPCName;
-    }
 }

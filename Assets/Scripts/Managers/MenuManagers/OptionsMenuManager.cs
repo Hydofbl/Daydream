@@ -121,6 +121,7 @@ public class OptionsMenuManager : MonoBehaviour
     //Closes Options Menu
     public void CloseOptions()
     {
+        PlayerPrefs.Save();
         _mainMenuUI.SetActive(true);
         _optionsUI.SetActive(false);
         EventSystem.current.SetSelectedGameObject(_optionsButton);

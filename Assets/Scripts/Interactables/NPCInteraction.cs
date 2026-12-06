@@ -18,6 +18,12 @@ public class NPCInteraction : MonoBehaviour, IInteractables
     private bool EndingReady =>
         ending != null && (endingItem == CollectibleItemTypes.None || InventoryManager.Instance.Has(endingItem));
 
+    // The line index lives in the shared dialog asset, which can stay loaded between games
+    private void Start()
+    {
+        if (dialog != null) dialog.LineIndex = 0;
+    }
+
     public bool CanInteract()
     {
         return dialog != null || EndingReady;

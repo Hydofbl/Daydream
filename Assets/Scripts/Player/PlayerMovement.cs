@@ -15,10 +15,6 @@ public class PlayerMovement : MonoBehaviour
     public float JumpHeightModifier = 0.5f;
 
     [Space]
-    [Header("Booleands")]
-    public bool CanJump;
-
-    [Space]
     [Header("Jumping")]
     [Header("Jump Buffering")]
     public float JumpPressedRemember = 0f;

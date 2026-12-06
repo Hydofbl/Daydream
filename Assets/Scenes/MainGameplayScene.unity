@@ -698,7 +698,6 @@ MonoBehaviour:
   MovementSpeed: 8
   JumpForce: 15
   JumpHeightModifier: 0.5
-  CanJump: 0
   JumpPressedRemember: 0
   JumpPressedRememberTime: 0.2
   GroundedRemember: 0
