@@ -1,10 +1,9 @@
 using System.Collections;
 using TMPro;
 using UnityEngine;
-using UnityEngine.InputSystem;
 
 // A line with the main controls at the start of the game. Fades in, stays a while, fades out.
-// Shows the gamepad buttons when a gamepad is connected.
+// Shows the keys of the device the player last used.
 public class ControlsHint : MonoBehaviour
 {
     [SerializeField] private TMP_Text text;
@@ -28,13 +27,18 @@ public class ControlsHint : MonoBehaviour
         _group = gameObject.AddComponent<CanvasGroup>();
         _group.alpha = 0f;
         _group.blocksRaycasts = false;
-        text.text = Gamepad.current != null ? Pad : Keyboard;
 
         yield return new WaitForSeconds(delay);
         yield return Fade(0f, 1f);
         yield return new WaitForSeconds(showTime);
         yield return Fade(1f, 0f);
         gameObject.SetActive(false);
+    }
+
+    private void Update()
+    {
+        bool gamepad = InputManager.Instance != null && InputManager.Instance.UsingGamepad;
+        text.text = gamepad ? Pad : Keyboard;
     }
 
     private IEnumerator Fade(float from, float to)

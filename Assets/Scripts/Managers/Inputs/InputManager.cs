@@ -1,4 +1,5 @@
 ﻿using UnityEngine;
+using UnityEngine.InputSystem;
 
 public class InputManager : MonoBehaviour {
 
@@ -13,6 +14,8 @@ public class InputManager : MonoBehaviour {
     public bool IsMovable;
     // Set by the pause menu: no player or dialog input reaches the game while paused
     public bool IsPaused;
+    // The device of the last game input, so button prompts can show keyboard keys or gamepad buttons
+    public bool UsingGamepad { get; private set; }
 
     #region Delegates and Events
 
@@ -55,6 +58,12 @@ public class InputManager : MonoBehaviour {
         controls = new PlayerInputs();
         playerInput = controls.PlayerInput;
         UIInput = controls.UIInput;
+
+        UsingGamepad = Gamepad.current != null;
+        foreach (InputActionMap map in controls.asset.actionMaps)
+        {
+            map.actionTriggered += ctx => UsingGamepad = ctx.control.device is Gamepad;
+        }
 
         #region Player Inputs
         // Horizontal player movement

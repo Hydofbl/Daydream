@@ -138108,6 +138108,7 @@ GameObject:
   m_Component:
   - component: {fileID: 414185790}
   - component: {fileID: 414185789}
+  - component: {fileID: 1614854286}
   m_Layer: 0
   m_Name: TutorialImage
   m_TagString: Untagged
@@ -140740,6 +140741,7 @@ GameObject:
   m_Component:
   - component: {fileID: 776227315}
   - component: {fileID: 776227316}
+  - component: {fileID: 1947888497}
   m_Layer: 0
   m_Name: InteractionKeyImage
   m_TagString: Untagged
@@ -175715,6 +175717,7 @@ GameObject:
   - component: {fileID: 930000002}
   - component: {fileID: 930000003}
   - component: {fileID: 930000004}
+  - component: {fileID: 1431317436}
   m_Layer: 5
   m_Name: ContinueHint
   m_TagString: Untagged
@@ -180056,3 +180059,51 @@ MonoBehaviour:
   delay: 0.8
   showTime: 7
   fadeTime: 0.6
+--- !u!114 &1614854286
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 414185788}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 30f29075f44a47018b2a11859938b1c4, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: 
+  keyboardSprite: {fileID: 21300000, guid: 354f091cc3862c347b829a3481d5d990, type: 3}
+  gamepadSprite: {fileID: 21300000, guid: c998ccf5eb4546d3a671c6125106892d, type: 3}
+  keyboardText: 
+  gamepadText: 
+--- !u!114 &1947888497
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 776227314}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 30f29075f44a47018b2a11859938b1c4, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: 
+  keyboardSprite: {fileID: 21300000, guid: 02b8e1c54d6c14748af6c12095a9b126, type: 3}
+  gamepadSprite: {fileID: 21300000, guid: 92d500ba065f4287bb59ff82574c759a, type: 3}
+  keyboardText: 
+  gamepadText: 
+--- !u!114 &1431317436
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 930000001}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 30f29075f44a47018b2a11859938b1c4, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: 
+  keyboardSprite: {fileID: 0}
+  gamepadSprite: {fileID: 0}
+  keyboardText: PRESS SPACE TO CONTINUE
+  gamepadText: PRESS A TO CONTINUE
