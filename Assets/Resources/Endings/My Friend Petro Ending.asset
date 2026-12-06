@@ -13,9 +13,7 @@ MonoBehaviour:
   m_Name: My Friend Petro Ending
   m_EditorClassIdentifier: 
   EndingName: My Friend Petro
-  EndingText: "\u201CPetro felt the cool breeze on his skin, the feeling of remembrance,
-    and the immense possibility of the new path before him. This was exactly the
-    time, right now, when things were meant to happen. And Petro was happy.\u201D"
+  EndingText: "Petro felt the cool breeze on his skin, the feeling of remembrance, and the immense possibility of the new path before him. This was exactly the time, right now, when things were meant to happen. And Petro was happy."
   EndingSprite: {fileID: 21300000, guid: 932f79b55b64cf14e8c5f3df11046396, type: 3}
   Stinger: {fileID: 8300000, guid: 653d330a94344399a584aeb348fcf39b, type: 3}
   StingerDelay: 0.8

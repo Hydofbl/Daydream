@@ -14,9 +14,8 @@ MonoBehaviour:
   m_EditorClassIdentifier: 
   NPCName: Warp Engineer
   DialogLines:
-  - OH, HERO! You must need to save this ship from destruction! Please Help Us!
-  - We can't find our captain. If you find him, please tell him we need orders for
-    saving this ship!
-  - Or, if you'd rather go back to your warm bed, the warp pad is right behind you.
-  - Also you can open doors with the "{INTERACT}" button.
+  - "OH, HERO! You must save this ship from destruction! Please help us!"
+  - "We can't find our captain. If you find him, please tell him we need orders to save this ship!"
+  - "Or, if you'd rather go back to your warm bed, the warp pad is right behind you."
+  - "Also, you can open doors with the \"{INTERACT}\" button."
   LineIndex: 0

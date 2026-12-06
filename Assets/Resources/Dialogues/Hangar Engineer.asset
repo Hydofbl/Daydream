@@ -14,7 +14,7 @@ MonoBehaviour:
   m_EditorClassIdentifier: 
   NPCName: Hangar Engineer
   DialogLines:
-  - These cranks were functional but after damage, they're not working!
-  - I stacked a few boxes over the shaft. Climb them and you can reach the roof of the disposal room.
-  - Just... don't open that hatch up there. Trust me.
+  - "These cranks used to work, but after the damage they stopped working!"
+  - "I stacked a few boxes over the shaft. Climb them and you can reach the roof of the disposal room."
+  - "Just... don't open that hatch up there. Trust me."
   LineIndex: 0

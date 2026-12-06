@@ -13,9 +13,7 @@ MonoBehaviour:
   m_Name: Emergency Door Ending
   m_EditorClassIdentifier: 
   EndingName: Emergency Door
-  EndingText: "\u201CWhile the door slowly opened, the main character was excited.
-    \"I guess this time I'll escape from this spaceship,\" he said. And he vacuumed
-    away.\u201D"
+  EndingText: "While the door slowly opened, the main character was excited. \"I guess this time I'll escape from this spaceship,\" he said. And then he was sucked out into space."
   EndingSprite: {fileID: 21300000, guid: a40adf07f19e06d4fb52778a6d24d41a, type: 3}
   Stinger: {fileID: 8300000, guid: 816f48463f98440781411ecf14a6214c, type: 3}
   StingerDelay: 0.8

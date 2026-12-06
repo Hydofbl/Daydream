@@ -13,11 +13,7 @@ MonoBehaviour:
   m_Name: Look At Me, I Am The Captain Now! Ending
   m_EditorClassIdentifier: 
   EndingName: Look At Me, I Am The Captain Now!
-  EndingText: "\u201CMain Character realized what had happened. That clock kept going
-    down and down until it hit one. Wait, one? It must be a mistake! Which watch
-    stops at one? Main Character was angry. With this anger, he punched the watch
-    as hard as he could! Oh, look! The watch works again. That means everything will
-    be alrig-.\u201D"
+  EndingText: "The main character realized what had happened. That clock kept going down and down until it hit one. Wait, one? It must be a mistake! Which clock stops at one? The main character was angry. With this anger, he punched the clock as hard as he could! Oh, look! The clock works again. That means everything will be alrig-"
   EndingSprite: {fileID: 21300000, guid: b38221854d9f7ae468244f10b35c7f82, type: 3}
   Stinger: {fileID: 8300000, guid: 816f48463f98440781411ecf14a6214c, type: 3}
   StingerDelay: 2.5

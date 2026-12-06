@@ -14,5 +14,5 @@ MonoBehaviour:
   m_EditorClassIdentifier: 
   NPCName: Biochamber Computer
   DialogLines:
-  - Please -BZZT- don't use -BZZT- Green Keycard on me.
+  - "Please -BZZT- don't use the -BZZT- Green Keycard on me."
   LineIndex: 0

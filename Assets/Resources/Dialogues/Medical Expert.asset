@@ -14,6 +14,6 @@ MonoBehaviour:
   m_EditorClassIdentifier: 
   NPCName: Medic Astronaut
   DialogLines:
-  - Please, take this Green Keycard with you! It can be helpful.
-  - Also if you see our captain, please send him to me.
+  - "Please, take this Green Keycard with you! It can be helpful."
+  - "Also, if you see our captain, please send him to me."
   LineIndex: 0
