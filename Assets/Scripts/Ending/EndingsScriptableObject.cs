@@ -14,5 +14,10 @@ public class EndingsScriptableObject : ScriptableObject
 
     public Sprite EndingSprite;
 
-    public bool isGathered;
+    // Saved in PlayerPrefs: a ScriptableObject field is not kept between game runs.
+    public bool IsGathered
+    {
+        get => PlayerPrefs.GetInt("ending_" + name, 0) == 1;
+        set { PlayerPrefs.SetInt("ending_" + name, value ? 1 : 0); PlayerPrefs.Save(); }
+    }
 }

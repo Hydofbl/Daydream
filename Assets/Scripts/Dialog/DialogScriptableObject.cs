@@ -19,24 +19,19 @@ public class DialogScriptableObject : ScriptableObject
 
     public string GetNextLine()
     {
-        if(LineIndex < DialogLines.Count)
+        if (LineIndex < DialogLines.Count)
         {
             return DialogLines[LineIndex++];
         }
 
-        OnDialogComplete();
-        return DialogLines[LineIndex-1];
+        // Dialog finished: close it. Next talk repeats the last line (empty dialog: closes at once).
+        LineIndex = Mathf.Max(0, DialogLines.Count - 1);
+        DialogManager.Instance.DeactivateDialogUI();
+        return string.Empty;
     }
 
     public string GetNPCName()
     {
         return NPCName;
-    }
-
-    private void OnDialogComplete()
-    {
-        DialogManager.Instance.DeactivateDialogUI();
-
-        LineIndex--;
     }
 }

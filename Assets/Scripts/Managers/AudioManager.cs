@@ -4,22 +4,22 @@ public class AudioManager : MonoBehaviour
 {
     public static AudioManager instance;
 
+    private const string VolumeKey = "masterVolume";
+
     [Header("Independent Sources")]
     [SerializeField] private AudioSource audioSource, effectsSource;
 
     //Makes AudioManager Object not destroyed on scene changes
     private void Awake()
     {
-        if (instance == null)
+        // Keep the newest one: the menu buttons that come back with the main menu scene point at it.
+        if (instance != null && instance != this)
         {
-            instance = this;
+            Destroy(instance.gameObject);
         }
-        else
-        {
-            Destroy(gameObject);
-        }
+        instance = this;
 
-        ChangeMasterVolume(0.3f);
+        AudioListener.volume = PlayerPrefs.GetFloat(VolumeKey, 0.3f);
 
         DontDestroyOnLoad(gameObject);
     }
@@ -28,6 +28,7 @@ public class AudioManager : MonoBehaviour
     public void ChangeMasterVolume(float value)
     {
         AudioListener.volume = value;
+        PlayerPrefs.SetFloat(VolumeKey, value);
     }
 
     //For playing effects just once

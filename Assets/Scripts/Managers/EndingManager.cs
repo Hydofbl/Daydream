@@ -42,7 +42,7 @@ public class EndingManager : MonoBehaviour
         endingText.text = ending.EndingText;
         endingImage.sprite = ending.EndingSprite;
 
-        ending.isGathered = true;
+        ending.IsGathered = true;
     }
 
     public void ActivateEnding()

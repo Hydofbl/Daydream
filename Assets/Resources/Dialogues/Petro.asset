@@ -1,0 +1,21 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: cf5807f746444e84ca305fb38cb0921d, type: 3}
+  m_Name: Petro
+  m_EditorClassIdentifier: 
+  NPCName: Petro
+  DialogLines:
+  - Psst! Down here. It's me, Petro. Just a banana. A very calm banana.
+  - Everyone is running around yelling about destruction. Me? I've been sitting here since launch.
+  - Somewhere near here there's a breeze. I can feel it on my peel. I've always wanted to follow it...
+  - Go on, hero. Your friend Petro will be right here.
+  LineIndex: 0

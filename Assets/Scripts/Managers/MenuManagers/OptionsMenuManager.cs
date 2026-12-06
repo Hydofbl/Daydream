@@ -10,7 +10,8 @@ public class OptionsMenuManager : MonoBehaviour
 
     private void Start()
     {
-        //Adds listener for Volume Slider
+        // Show the saved volume, then listen for changes
+        _soundSlider.SetValueWithoutNotify(AudioListener.volume);
         _soundSlider.onValueChanged.AddListener(val => AudioManager.instance.ChangeMasterVolume(val));
     }
 

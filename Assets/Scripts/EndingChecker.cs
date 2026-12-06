@@ -21,14 +21,7 @@ public class EndingChecker : MonoBehaviour
             instantiatedEndingTransform.GetChild(1).GetComponent<Image>().sprite = ending.EndingSprite;
             instantiatedEndingTransform.GetChild(2).GetComponent<TMP_Text>().text = ending.EndingName;
             
-            if(ending.isGathered)
-            {
-                instantiatedEndingTransform.GetChild(3).gameObject.SetActive(true);
-            }
-            else
-            {
-                instantiatedEndingTransform.GetChild(3).gameObject.SetActive(false);
-            }
+            instantiatedEndingTransform.GetChild(3).gameObject.SetActive(ending.IsGathered);
         }
     }
 }

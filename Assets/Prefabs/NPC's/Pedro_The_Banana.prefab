@@ -98,7 +98,7 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: a1b84c7e6d5c9f248b278ca672a7c7eb, type: 3}
   m_Name: 
   m_EditorClassIdentifier: 
-  dialog: {fileID: 11400000, guid: badacb77a1d1c184d910a686c1d26249, type: 2}
+  dialog: {fileID: 11400000, guid: 43060b9b9bce46b2b8c235dbfa9a86c4, type: 2}
 --- !u!95 &6278963981826185466
 Animator:
   serializedVersion: 5

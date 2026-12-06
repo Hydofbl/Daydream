@@ -104,9 +104,6 @@ public class InputManager : MonoBehaviour {
         playerInput.LeftClick.performed += _ => LeftClickPerformed();
         playerInput.RightClick.performed += _ => RightClickPerformed();
 
-        // Has 0.4 seconds hold interaction in it
-        playerInput.ShiftHold.performed += _ => IsMovable = !IsMovable;
-
         // Jump
         playerInput.Jump.started += _ => JumpStarted();
         playerInput.Jump.canceled += _ => JumpEnded();
@@ -131,14 +128,8 @@ public class InputManager : MonoBehaviour {
 
     private void Update ()
     {
-        if (IsMovable)
-        {
-            OnMove?.Invoke(movementInput);
-        }
-        else
-        {
-            // Do Something
-        }
+        // Send zero while locked, otherwise the player keeps the last direction and slides.
+        OnMove?.Invoke(IsMovable ? movementInput : Vector2.zero);
 
         // Mouse button holding triggers
         if (IsLeftMouseDown)
