@@ -18,6 +18,7 @@ public class DialogManager : MonoBehaviour
     private DialogScriptableObject _dialog;
 
     private bool _dialogActive;
+    public bool IsOpen => _dialogActive;
 
     private static DialogManager _instance;
     public static DialogManager Instance { get => _instance; }

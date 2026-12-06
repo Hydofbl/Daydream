@@ -116,12 +116,6 @@ public class AudioManager : MonoBehaviour
         PlayerPrefs.SetFloat(SfxVolumeKey, value);
     }
 
-    //For playing effects just once
-    public void PlaySound(AudioClip clip)
-    {
-        effectsSource.PlayOneShot(clip);
-    }
-
     // For gameplay code. Safe when there is no AudioManager
     // (a gameplay scene started directly in the editor) or no clip set.
     public static void PlaySfx(AudioClip clip, float volume = 1f)
@@ -236,24 +230,14 @@ public class AudioManager : MonoBehaviour
         if (instance != this || uiClick == null)
             return;
 
+        // Added after the scene's own calls, so the SFX toggle clicks only when it turns sound back on
         foreach (Button button in FindObjectsByType<Button>(FindObjectsInactive.Include, FindObjectsSortMode.None))
         {
-            if (button.gameObject.scene != scene || PlaysOwnSound(button))
-                continue;
-
-            button.onClick.AddListener(PlayClick);
+            if (button.gameObject.scene == scene)
+            {
+                button.onClick.AddListener(PlayClick);
+            }
         }
-    }
-
-    // The sound effects toggle plays its own sound before muting
-    private static bool PlaysOwnSound(Button button)
-    {
-        for (int i = 0; i < button.onClick.GetPersistentEventCount(); i++)
-        {
-            if (button.onClick.GetPersistentMethodName(i) == nameof(PlaySound))
-                return true;
-        }
-        return false;
     }
 
     private void PlayClick()

@@ -47,6 +47,7 @@ public class OptionsMenuManager : MonoBehaviour
     {
         // Show the saved values, then listen for changes
         AudioManager audio = AudioManager.instance;
+        if (audio == null) return;   // a gameplay scene started directly in the editor
         _soundSlider.SetValueWithoutNotify(AudioListener.volume);
         _musicSlider.SetValueWithoutNotify(audio.MusicVolume);
         _sfxSlider.SetValueWithoutNotify(audio.SfxVolume);

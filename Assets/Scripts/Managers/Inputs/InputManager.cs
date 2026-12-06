@@ -1,5 +1,4 @@
 ﻿using UnityEngine;
-using UnityEngine.SceneManagement;
 
 public class InputManager : MonoBehaviour {
 
@@ -12,6 +11,8 @@ public class InputManager : MonoBehaviour {
 
     // Booleans
     public bool IsMovable;
+    // Set by the pause menu: no player or dialog input reaches the game while paused
+    public bool IsPaused;
 
     #region Delegates and Events
 
@@ -24,6 +25,7 @@ public class InputManager : MonoBehaviour {
     public event ActionHandler OnJumpButtonPressed;
     public event ActionHandler OnJumpButtonReleased;
     public event ActionHandler OnInteracting;
+    public event ActionHandler OnPausePressed;
     #endregion
 
     #region UI delegates and events
@@ -64,25 +66,25 @@ public class InputManager : MonoBehaviour {
         playerInput.Jump.canceled += _ => JumpEnded();
 
         // Use
-        playerInput.Interact.performed += _ => OnInteracting?.Invoke();
+        playerInput.Interact.performed += _ => { if (!IsPaused) OnInteracting?.Invoke(); };
 
-        playerInput.Exit.performed += _ => SceneManager.LoadScene("MainMenuScene");
+        playerInput.Exit.performed += _ => OnPausePressed?.Invoke();
         #endregion
 
         #region UI Inputs
-        UIInput.Pass.performed += _ => OnPassButtonPressed?.Invoke();
+        UIInput.Pass.performed += _ => { if (!IsPaused) OnPassButtonPressed?.Invoke(); };
         #endregion
     }
 
     private void Update ()
     {
         // Send zero while locked, otherwise the player keeps the last direction and slides.
-        OnMove?.Invoke(IsMovable ? movementInput : Vector2.zero);
+        OnMove?.Invoke(IsMovable && !IsPaused ? movementInput : Vector2.zero);
     }
 
     private void JumpStarted()
     {
-        if(IsMovable)
+        if(IsMovable && !IsPaused)
         {
             OnJumpButtonPressed?.Invoke();
         }
@@ -90,7 +92,7 @@ public class InputManager : MonoBehaviour {
 
     private void JumpEnded()
     {
-        if(IsMovable)
+        if(IsMovable && !IsPaused)
         {
             OnJumpButtonReleased?.Invoke();
         }
