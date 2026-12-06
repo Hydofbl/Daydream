@@ -18,4 +18,5 @@ MonoBehaviour:
     away.\u201D"
   EndingSprite: {fileID: 21300000, guid: a40adf07f19e06d4fb52778a6d24d41a, type: 3}
   Stinger: {fileID: 8300000, guid: 816f48463f98440781411ecf14a6214c, type: 3}
+  StingerDelay: 0.8
   isGathered: 0

@@ -19,4 +19,5 @@ MonoBehaviour:
     who had rescued this starship; he was the hero!
   EndingSprite: {fileID: 21300000, guid: 7ff302b3928990f4aa4c83e15a949ec3, type: 3}
   Stinger: {fileID: 8300000, guid: 0a9755068f9641f2a1068f6c7ddfd439, type: 3}
+  StingerDelay: 0.8
   isGathered: 0

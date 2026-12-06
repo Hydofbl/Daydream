@@ -45,7 +45,7 @@ public class EndingManager : MonoBehaviour
         ending.IsGathered = true;
 
         // The ending's short music phrase, after its event sound (door, bomb...) has hit
-        AudioManager.PlayStinger(ending.Stinger);
+        AudioManager.PlayStinger(ending.Stinger, ending.StingerDelay);
     }
 
     public void ActivateEnding()

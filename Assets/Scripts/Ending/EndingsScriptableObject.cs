@@ -16,6 +16,8 @@ public class EndingsScriptableObject : ScriptableObject
 
     [Tooltip("Short music phrase played when this ending is reached")]
     public AudioClip Stinger;
+    [Tooltip("Seconds before the stinger, so the ending's own sound (door, alarm...) is heard first")]
+    public float StingerDelay = 0.8f;
 
     // Saved in PlayerPrefs: a ScriptableObject field is not kept between game runs.
     public bool IsGathered

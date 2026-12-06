@@ -29,9 +29,15 @@ public class AudioManager : MonoBehaviour
     [SerializeField] private AudioClip uiMove;
     [SerializeField] private float uiMoveVolume = 0.8f;
 
+    private const float EffectsFadeTime = 0.15f;
+
     private float _musicVolume = 1f;
+    private float _sfxVolume = 1f;
     private float _musicLevel = 1f;
     private float _musicTarget = 1f;
+
+    private bool _stingerPlaying;
+    private AudioClip _queuedMusic;
 
     private GameObject _lastSelected;
     private float _lastClickTime;
@@ -42,13 +48,24 @@ public class AudioManager : MonoBehaviour
         // Keep the newest one: the menu buttons that come back with the main menu scene point at it.
         if (instance != null && instance != this)
         {
+            // Carry the loop over, so coming back to the menu doesn't restart its music
+            AudioSource old = instance.audioSource;
+            if (old.isPlaying && old.loop)
+            {
+                audioSource.clip = old.clip;
+                audioSource.loop = true;
+                audioSource.Play();
+                audioSource.timeSamples = old.timeSamples;
+                old.Stop();
+            }
             Destroy(instance.gameObject);
         }
         instance = this;
 
         AudioListener.volume = PlayerPrefs.GetFloat(VolumeKey, 0.3f);
         _musicVolume = PlayerPrefs.GetFloat(MusicVolumeKey, 1f);
-        effectsSource.volume = PlayerPrefs.GetFloat(SfxVolumeKey, 1f);
+        _sfxVolume = PlayerPrefs.GetFloat(SfxVolumeKey, 1f);
+        effectsSource.volume = _sfxVolume;
         audioSource.mute = PlayerPrefs.GetInt(MusicMutedKey, 0) == 1;
         effectsSource.mute = PlayerPrefs.GetInt(SfxMutedKey, 0) == 1;
 
@@ -81,7 +98,7 @@ public class AudioManager : MonoBehaviour
     }
 
     public float MusicVolume => _musicVolume;
-    public float SfxVolume => effectsSource.volume;
+    public float SfxVolume => _sfxVolume;
     public bool MusicMuted => audioSource.mute;
     public bool SfxMuted => effectsSource.mute;
 
@@ -94,6 +111,7 @@ public class AudioManager : MonoBehaviour
 
     public void SetSfxVolume(float value)
     {
+        _sfxVolume = value;
         effectsSource.volume = value;
         PlayerPrefs.SetFloat(SfxVolumeKey, value);
     }
@@ -117,14 +135,25 @@ public class AudioManager : MonoBehaviour
     // Loops the clip. Does nothing if it is already playing, so scene reloads don't restart it.
     public void PlayMusic(AudioClip clip)
     {
-        // A new scene always starts with full, unducked music and no pending stinger
-        StopAllCoroutines();
+        // An ending stinger plays to the end first; this loop then fades in after it
+        if (_stingerPlaying)
+        {
+            _queuedMusic = clip;
+            return;
+        }
+
+        // A new scene always starts with full, unducked music
         _musicTarget = 1f;
 
         if (audioSource.clip == clip && audioSource.isPlaying)
             return;
 
         _musicLevel = 1f;
+        StartLoop(clip);
+    }
+
+    private void StartLoop(AudioClip clip)
+    {
         audioSource.clip = clip;
         audioSource.loop = true;
         audioSource.Play();
@@ -139,9 +168,9 @@ public class AudioManager : MonoBehaviour
         }
     }
 
-    // Fades the music out and plays the clip once on the music source.
-    // The next scene's PlayMusic switches back to its loop.
-    public static void PlayStinger(AudioClip clip, float delay = 0.8f)
+    // Fades the music out and, after the delay, plays the clip once on the music source.
+    // The delay lets the ending's event sound (door, bomb, alarm...) be heard first.
+    public static void PlayStinger(AudioClip clip, float delay)
     {
         if (instance != null && clip != null)
         {
@@ -152,8 +181,19 @@ public class AudioManager : MonoBehaviour
 
     private IEnumerator StingerRoutine(AudioClip clip, float delay)
     {
+        _stingerPlaying = true;
+        _queuedMusic = null;
         _musicTarget = 0f;
         yield return new WaitForSecondsRealtime(delay);
+
+        // Clear the stage: a long event sound (alarm, teleport) fades out quickly under the stinger
+        for (float t = 0f; t < EffectsFadeTime; t += Time.unscaledDeltaTime)
+        {
+            effectsSource.volume = _sfxVolume * (1f - t / EffectsFadeTime);
+            yield return null;
+        }
+        effectsSource.Stop();
+        effectsSource.volume = _sfxVolume;
 
         audioSource.Stop();
         audioSource.clip = clip;
@@ -161,6 +201,17 @@ public class AudioManager : MonoBehaviour
         _musicLevel = _musicTarget = 1f;
         audioSource.volume = _musicVolume;
         audioSource.Play();
+
+        yield return new WaitWhile(() => audioSource.isPlaying);
+        _stingerPlaying = false;
+
+        // The next scene asked for music while the stinger played: fade it in now
+        if (_queuedMusic != null)
+        {
+            _musicLevel = 0f;
+            StartLoop(_queuedMusic);
+            _queuedMusic = null;
+        }
     }
 
     //Mute-Unmute continuous sounds or musics

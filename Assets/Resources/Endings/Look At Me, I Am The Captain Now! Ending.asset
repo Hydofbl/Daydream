@@ -20,4 +20,5 @@ MonoBehaviour:
     be alrig-.\u201D"
   EndingSprite: {fileID: 21300000, guid: b38221854d9f7ae468244f10b35c7f82, type: 3}
   Stinger: {fileID: 8300000, guid: 816f48463f98440781411ecf14a6214c, type: 3}
+  StingerDelay: 2.5
   isGathered: 0

@@ -640,6 +640,7 @@ GameObject:
   m_Component:
   - component: {fileID: 1201886609}
   - component: {fileID: 1201886608}
+  - component: {fileID: 1339500239}
   m_Layer: 0
   m_Name: EndingsShowcaseManager
   m_TagString: Untagged
@@ -647,6 +648,19 @@ GameObject:
   m_NavMeshLayer: 0
   m_StaticEditorFlags: 0
   m_IsActive: 1
+--- !u!114 &1339500239
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 1201886607}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: f04f9d07f38e8e64ba0c9ba4700a3d27, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: 
+  _clip: {fileID: 8300000, guid: fbdf123372fecfe4fb3eba92532a57df, type: 3}
 --- !u!114 &1201886608
 MonoBehaviour:
   m_ObjectHideFlags: 0
