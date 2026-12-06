@@ -30,8 +30,9 @@ public class PauseMenu : MonoBehaviour
 
     private void OnPausePressed()
     {
-        // In the options, Escape closes them first (OptionsMenuManager)
-        if (_optionsUI.activeSelf) return;
+        // In the options, Escape closes them first (OptionsMenuManager).
+        // No EventSystem means a scene fade is running (SceneFader turns it off): the scene is leaving.
+        if (_optionsUI.activeSelf || EventSystem.current == null) return;
 
         SetPaused(!_paused);
     }

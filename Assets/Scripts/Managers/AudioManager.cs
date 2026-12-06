@@ -64,6 +64,9 @@ public class AudioManager : MonoBehaviour
                 audioSource.loop = true;
                 audioSource.Play();
                 audioSource.timeSamples = old.timeSamples;
+                // Keep its level too: paused or in a dialog it is ducked, and must not jump to full
+                _musicLevel = instance._musicLevel;
+                audioSource.volume = old.volume;
                 old.Stop();
             }
             Destroy(instance.gameObject);
