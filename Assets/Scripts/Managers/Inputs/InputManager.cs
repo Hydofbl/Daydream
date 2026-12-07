@@ -29,6 +29,7 @@ public class InputManager : MonoBehaviour {
     public event ActionHandler OnJumpButtonReleased;
     public event ActionHandler OnInteracting;
     public event ActionHandler OnPausePressed;
+    public event ActionHandler OnDropPressed;
     #endregion
 
     #region UI delegates and events
@@ -78,6 +79,9 @@ public class InputManager : MonoBehaviour {
         playerInput.Interact.performed += _ => { if (!IsPaused) OnInteracting?.Invoke(); };
 
         playerInput.Exit.performed += _ => OnPausePressed?.Invoke();
+
+        // Drop a carried item (Q / gamepad Y)
+        playerInput.Drop.performed += _ => { if (IsMovable && !IsPaused) OnDropPressed?.Invoke(); };
         #endregion
 
         #region UI Inputs

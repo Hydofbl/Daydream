@@ -20,6 +20,9 @@ public class SceneFader : MonoBehaviour
 
     public static void Load(int buildIndex) => Get().Begin(() => SceneManager.LoadScene(buildIndex));
 
+    // Fade to black, run the action (e.g. reset the run in the same scene), fade back in
+    public static void FadeThrough(System.Action action) => Get().Begin(action);
+
     private static SceneFader Get()
     {
         if (_instance == null)
@@ -61,7 +64,8 @@ public class SceneFader : MonoBehaviour
         _canvas.enabled = true;   // the black image also blocks mouse clicks while it is up
 
         // No more menu input on the way out
-        if (EventSystem.current != null) EventSystem.current.enabled = false;
+        EventSystem events = EventSystem.current;
+        if (events != null) events.enabled = false;
 
         yield return SetAlpha(0f, 1f);
 
@@ -69,6 +73,9 @@ public class SceneFader : MonoBehaviour
         Time.timeScale = 1f;
         load();
         yield return null;   // let the new scene run its Start first
+
+        // Still here when the scene stayed (FadeThrough): give it its input back
+        if (events != null) events.enabled = true;
 
         yield return SetAlpha(1f, 0f);
         _canvas.enabled = false;

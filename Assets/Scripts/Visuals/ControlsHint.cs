@@ -13,11 +13,11 @@ public class ControlsHint : MonoBehaviour
 
     private const string Keyboard =
         "<color=#ffd98a>A D</color>  MOVE      <color=#ffd98a>SPACE</color>  JUMP      " +
-        "<color=#ffd98a>E</color>  INTERACT      <color=#ffd98a>ESC</color>  PAUSE";
+        "<color=#ffd98a>E</color>  INTERACT      <color=#ffd98a>Q</color>  DROP      <color=#ffd98a>ESC</color>  PAUSE";
 
     private const string Pad =
         "<color=#ffd98a>STICK</color>  MOVE      <color=#ffd98a>A</color>  JUMP      " +
-        "<color=#ffd98a>X</color>  INTERACT      <color=#ffd98a>START</color>  PAUSE";
+        "<color=#ffd98a>X</color>  INTERACT      <color=#ffd98a>Y</color>  DROP      <color=#ffd98a>START</color>  PAUSE";
 
     private CanvasGroup _group;
 

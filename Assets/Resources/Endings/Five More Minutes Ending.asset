@@ -1,0 +1,24 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 03640080fc034e24e93a2a1ab4204b03, type: 3}
+  m_Name: Five More Minutes Ending
+  m_EditorClassIdentifier: Assembly-CSharp::EndingsScriptableObject
+  EndingName: Five More Minutes
+  EndingText: Sirens. Red lights. A ship about to explode. He pulled the blanket
+    over his head and mumbled, "Five more minutes..." The ship did not have five
+    more minutes.
+  EndingSprite: {fileID: 21300000, guid: b38221854d9f7ae468244f10b35c7f82, type: 3}
+  Stinger: {fileID: 8300000, guid: 816f48463f98440781411ecf14a6214c, type: 3}
+  StingerDelay: 0.8
+  Hint: Some mornings, the bed wins.
+  Unlocks: []
+  ChangeText: 

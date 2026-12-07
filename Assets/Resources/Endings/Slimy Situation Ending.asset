@@ -13,9 +13,13 @@ MonoBehaviour:
   m_Name: Slimy Situation Ending
   m_EditorClassIdentifier: 
   EndingName: Slimy Situation
-  EndingText: "As the door slowly opened, the main character felt excited. \"Which room are we going to now? What different things will happen? New adventures, new excitement!\" And then he fell into the disposal room."
+  EndingText: As the door slowly opened, the main character felt excited. "Which
+    room are we going to now? What different things will happen? New adventures,
+    new excitement!" And then he fell into the disposal room.
   EndingSprite: {fileID: 21300000, guid: b4e9aa7d47587d044b54043a9f92255a, type: 3}
   Stinger: {fileID: 8300000, guid: 816f48463f98440781411ecf14a6214c, type: 3}
   StingerDelay: 0.8
   Hint: Open the hatch you were warned of.
-  isGathered: 0
+  Unlocks:
+  - hatch_open
+  ChangeText: The hatch will stay open from now on.

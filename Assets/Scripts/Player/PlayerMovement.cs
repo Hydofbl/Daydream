@@ -2,7 +2,7 @@ using System.Collections;
 using System.Collections.Generic;
 using UnityEngine;
 
-public class PlayerMovement : MonoBehaviour
+public class PlayerMovement : MonoBehaviour, IResettable
 {
     private Rigidbody2D _rb;
     private CollisionDetect _collDetect;
@@ -13,6 +13,10 @@ public class PlayerMovement : MonoBehaviour
     public float JumpForce = 15;
     [Range(0f, 1f)]
     public float JumpHeightModifier = 0.5f;
+
+    [Header("Weight")]
+    [Tooltip("Jump height for 0, 1, 2... heavy items carried, as a part of the full jump. The last value is used for more items.")]
+    public float[] JumpHeightByHeavyItems = { 1f, 0.667f, 0.333f };
 
     [Space]
     [Header("Jumping")]
@@ -37,6 +41,7 @@ public class PlayerMovement : MonoBehaviour
     public float SoftLandingSpeed = 8f;
     private bool _wasGrounded = true;
     private float _fallSpeed;
+    private Vector3 _startScale = Vector3.one;
 
     private void Start()
     {
@@ -46,6 +51,7 @@ public class PlayerMovement : MonoBehaviour
 
         _rb = GetComponent<Rigidbody2D>();
         _collDetect = GetComponent<CollisionDetect>();
+        _startScale = transform.localScale;
     }
 
     private void OnDestroy()
@@ -73,7 +79,7 @@ public class PlayerMovement : MonoBehaviour
             GroundedRemember = 0;
 
             _rb.linearVelocity = new Vector2(_rb.linearVelocity.x, 0);
-            _rb.linearVelocity += Vector2.up * JumpForce;
+            _rb.linearVelocity += Vector2.up * JumpForce * WeightJumpMultiplier();
 
             AudioManager.PlaySfx(JumpSound);
         }
@@ -94,6 +100,28 @@ public class PlayerMovement : MonoBehaviour
         }
 
         _rb.linearVelocity = new Vector2(_movementDir.x * MovementSpeed, _rb.linearVelocity.y);
+    }
+
+    // Jump height grows with the square of the jump speed, so the speed takes the square root
+    private float WeightJumpMultiplier()
+    {
+        if (InventoryManager.Instance == null || JumpHeightByHeavyItems == null || JumpHeightByHeavyItems.Length == 0)
+            return 1f;
+
+        int heavy = Mathf.Clamp(InventoryManager.Instance.HeavyCount, 0, JumpHeightByHeavyItems.Length - 1);
+        return Mathf.Sqrt(Mathf.Max(0f, JumpHeightByHeavyItems[heavy]));
+    }
+
+    // Back in bed: standing still, facing the way the scene placed us
+    public void ResetForRun()
+    {
+        _rb.linearVelocity = Vector2.zero;
+        _movementDir = Vector2.zero;
+        JumpPressedRemember = 0f;
+        GroundedRemember = 0f;
+        _wasGrounded = true;
+        _fallSpeed = 0f;
+        transform.localScale = _startScale;
     }
 
     // Shake the camera a little after a long fall, harder the faster we hit the ground

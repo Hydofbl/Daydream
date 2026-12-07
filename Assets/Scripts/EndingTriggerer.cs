@@ -1,7 +1,6 @@
-using System.Collections;
-using System.Collections.Generic;
 using UnityEngine;
 
+// A 1.0 trigger with one fixed ending. New triggers use EndingTrigger and its rule table.
 public class EndingTriggerer : MonoBehaviour
 {
     public EndingsScriptableObject Ending;
@@ -11,9 +10,7 @@ public class EndingTriggerer : MonoBehaviour
     {
         if(other.CompareTag("Player"))
         {
-            AudioManager.PlaySfx(Sound);
-            EndingManager.Instance.SetEndingPage(Ending);
-            EndingManager.Instance.ActivateEnding();
+            EndingManager.Instance.Trigger(Ending, Sound);
         }
     }
 }

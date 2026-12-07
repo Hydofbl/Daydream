@@ -4,7 +4,7 @@ using TMPro;
 using UnityEngine;
 using UnityEngine.InputSystem;
 
-public class DialogManager : MonoBehaviour
+public class DialogManager : MonoBehaviour, IResettable
 {
     // public GameObject DialogCanvas;
     [SerializeField] private GameObject DialogUI;
@@ -78,6 +78,14 @@ public class DialogManager : MonoBehaviour
 
         AudioManager.SetMusicDucked(true);
     }
+
+    // An ending or a new run closes a dialog that is still open
+    public void CloseDialog()
+    {
+        if (_dialogActive) DeactivateDialogUI();
+    }
+
+    public void ResetForRun() => CloseDialog();
 
     public void DeactivateDialogUI()
     {

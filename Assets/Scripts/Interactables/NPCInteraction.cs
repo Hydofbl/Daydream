@@ -3,7 +3,7 @@ using System.Collections.Generic;
 using TMPro;
 using UnityEngine;
 
-public class NPCInteraction : MonoBehaviour, IInteractables
+public class NPCInteraction : MonoBehaviour, IInteractables, IResettable
 {
     // public Dialog Dialog;
     // public Dialog FinalDialog; -> Could be inside the Dialog class
@@ -24,6 +24,12 @@ public class NPCInteraction : MonoBehaviour, IInteractables
         if (dialog != null) dialog.LineIndex = 0;
     }
 
+    // A new run starts every conversation from its first line again
+    public void ResetForRun()
+    {
+        if (dialog != null) dialog.LineIndex = 0;
+    }
+
     public bool CanInteract()
     {
         return dialog != null || EndingReady;
@@ -34,9 +40,7 @@ public class NPCInteraction : MonoBehaviour, IInteractables
         if (EndingReady)
         {
             InventoryManager.Instance.Consume(endingItem);
-            AudioManager.PlaySfx(endingSound);
-            EndingManager.Instance.SetEndingPage(ending);
-            EndingManager.Instance.ActivateEnding();
+            EndingManager.Instance.Trigger(ending, endingSound);
             return;
         }
 

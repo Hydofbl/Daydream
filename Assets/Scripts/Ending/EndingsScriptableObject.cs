@@ -22,6 +22,12 @@ public class EndingsScriptableObject : ScriptableObject
     [Tooltip("Shown on the showcase card until this ending is found: a nudge, not the answer")]
     public string Hint;
 
+    [Header("What the ship remembers")]
+    [Tooltip("World flags set when this ending is reached (e.g. hatch_open)")]
+    public string[] Unlocks;
+    [Tooltip("One line under the ending text that says what changed in the ship (ASCII only)")]
+    public string ChangeText;
+
     // Saved in PlayerPrefs: a ScriptableObject field is not kept between game runs.
     public bool IsGathered
     {

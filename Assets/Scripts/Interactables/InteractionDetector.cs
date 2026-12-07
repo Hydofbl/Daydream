@@ -1,7 +1,7 @@
 using System.Collections.Generic;
 using UnityEngine;
 
-public class InteractionDetector : MonoBehaviour
+public class InteractionDetector : MonoBehaviour, IResettable
 {
     public GameObject InteractionKeyObj;
     public AudioClip LockedSound;
@@ -38,6 +38,9 @@ public class InteractionDetector : MonoBehaviour
         InputManager.Instance.OnInteracting -= OnInteracting;
     }
 
+    // The player is back in bed: nothing from the last run is in reach
+    public void ResetForRun() => _interactablesInRange.Clear();
+
     private void OnTriggerEnter2D(Collider2D other)
     {
         if(other.TryGetComponent(out IInteractables interactable))
@@ -45,7 +48,7 @@ public class InteractionDetector : MonoBehaviour
             _interactablesInRange.Add(interactable);
         }
 
-        if(other.CompareTag("Collectible") && other.TryGetComponent(out CollectibleObject collectible))
+        if(other.CompareTag("Collectible") && other.TryGetComponent(out CollectibleObject collectible) && collectible.CanCollect)
         {
             other.tag = "Usable";
             collectible.Collect();
