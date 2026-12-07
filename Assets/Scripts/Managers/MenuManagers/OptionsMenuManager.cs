@@ -99,7 +99,7 @@ public class OptionsMenuManager : MonoBehaviour
 #else
         if (fullscreen)
         {
-            Screen.SetResolution(Display.main.systemWidth, Display.main.systemHeight, FullScreenMode.FullScreenWindow);
+            ScreenFit.SetFullscreen();
         }
         else
         {
