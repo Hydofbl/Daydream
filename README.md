@@ -39,7 +39,7 @@ Alagard font by Hewett Tsoi.
 
 * Unity 6000.3.27f2 with URP 2D, Cinemachine 2.10.7 and the Input System package.
 * Scenes in build order: `MainMenuScene`, `MainGameplayScene`, `EndingsShowcaseScene`. The game loads the next scene by build index, so keep this order.
-* Targets: Windows (starts in fullscreen) and WebGL (1280x720 canvas).
+* Targets: Windows (starts in fullscreen) and WebGL (1280x720 canvas). The WebGL build uses the page template in `Assets/WebGLTemplates/Daydream`: only the game and a loading bar, no Unity footer.
 * Found endings and settings are saved in PlayerPrefs. To see the showcase empty again in the editor, use Edit > Clear All PlayerPrefs.
 
 ## License

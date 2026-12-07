@@ -1,0 +1,81 @@
+@font-face {
+  font-family: "Alagard";
+  src: url("alagard.ttf") format("truetype");
+}
+
+html, body {
+  margin: 0;
+  height: 100%;
+  overflow: hidden;
+  background: #080a18;
+  font-family: "Alagard", monospace;
+}
+
+/* The game keeps 16:9 and sits in the middle of the window, with dark bars if the window has another shape. */
+#game {
+  position: absolute;
+  inset: 0;
+  margin: auto;
+  width: min(100vw, calc(100vh * 16 / 9));
+  height: min(100vh, calc(100vw * 9 / 16));
+  display: block;
+  background: #080a18;
+  outline: none;
+}
+
+#loading {
+  position: fixed;
+  inset: 0;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 28px;
+}
+
+#title {
+  font-size: min(64px, 10vw);
+  color: #ffd98a;
+  text-shadow: 4px 0 #0e284d, -4px 0 #0e284d, 0 -4px #0e284d, 0 4px #0e284d,
+               4px 4px #0e284d, 0 8px #0e284d, 4px 8px #0e284d;
+}
+
+#bar {
+  width: min(320px, 60vw);
+  height: 16px;
+  border: 4px solid #9bb5dd;
+  background: #16203f;
+}
+
+#fill {
+  width: 0;
+  height: 100%;
+  background: #ffd98a;
+}
+
+#status {
+  font-size: 16px;
+  color: #9bb5dd;
+  max-width: 80vw;
+  text-align: center;
+}
+
+#status.error {
+  color: #ff9a8a;
+}
+
+#banner {
+  position: fixed;
+  top: 8px;
+  left: 50%;
+  transform: translateX(-50%);
+  font-size: 16px;
+  color: #ffd98a;
+}
+
+#banner div {
+  margin-bottom: 4px;
+  padding: 6px 12px;
+  background: #16203f;
+  border: 2px solid #9bb5dd;
+}
