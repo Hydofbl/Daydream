@@ -14,6 +14,9 @@ public class PlayerMovement : MonoBehaviour, IResettable
     [Range(0f, 1f)]
     public float JumpHeightModifier = 0.5f;
 
+    // Raised on every jump with the number of heavy items carried
+    public event System.Action<int> Jumped;
+
     [Header("Weight")]
     [Tooltip("Jump height for 0, 1, 2... heavy items carried, as a part of the full jump. The last value is used for more items.")]
     public float[] JumpHeightByHeavyItems = { 1f, 0.667f, 0.333f };
@@ -82,6 +85,7 @@ public class PlayerMovement : MonoBehaviour, IResettable
             _rb.linearVelocity += Vector2.up * JumpForce * WeightJumpMultiplier();
 
             AudioManager.PlaySfx(JumpSound);
+            Jumped?.Invoke(InventoryManager.Instance != null ? InventoryManager.Instance.HeavyCount : 0);
         }
 
         // Footsteps while walking on the ground

@@ -20,6 +20,9 @@ public class InventoryManager : MonoBehaviour, IResettable
     [Tooltip("Height of a dropped item's center above the ground")]
     [SerializeField] private float dropHeight = 0.2f;
 
+    // A picked up item (its world pickup and its inventory icon)
+    public event System.Action<CollectibleObject, GameObject> ItemAdded;
+
     public Dictionary<CollectibleItemTypes, GameObject> PlayerInventoryDict = new Dictionary<CollectibleItemTypes, GameObject>();
 
     // Pickup order and where each item came from, so it can be dropped back into the world
@@ -98,6 +101,7 @@ public class InventoryManager : MonoBehaviour, IResettable
         _items.Add((type, source));
         RefreshPanel();
         StartCoroutine(PopIn(item.transform));
+        ItemAdded?.Invoke(source, item);
     }
 
     // Drop button: the last heavy item picked up, or else the last item.

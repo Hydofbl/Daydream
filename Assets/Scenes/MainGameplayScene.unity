@@ -666,6 +666,7 @@ GameObject:
   - component: {fileID: 157792779}
   - component: {fileID: 157792781}
   - component: {fileID: 157792782}
+  - component: {fileID: 157792783}
   m_Layer: 0
   m_Name: Player (FINAL)
   m_TagString: Player
@@ -897,6 +898,25 @@ Animator:
   m_AllowConstantClipSamplingOptimization: 1
   m_KeepAnimatorStateOnDisable: 0
   m_WriteDefaultValuesOnDisable: 0
+--- !u!114 &157792783
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 157792773}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: cee77d0d53d6e5e49a0df89c7efd6214, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::HeavyItemFeedback
+  heavySound: {fileID: 8300000, guid: 3d6644cf27fe4214b253078d8a1dc7d7, type: 3}
+  popupColor: {r: 1, g: 0.42, b: 0.35, a: 1}
+  keyColor: {r: 1, g: 0.85, b: 0.54, a: 1}
+  popupFontSize: 48
+  popupTime: 1.6
+  dropHintCount: 3
+  dustColor: {r: 0.36, g: 0.33, b: 0.4, a: 0.95}
 --- !u!4 &177806215 stripped
 Transform:
   m_CorrespondingSourceObject: {fileID: 8866275789671189308, guid: fe8be593d8ecf5f46af39b04947d389b, type: 3}
